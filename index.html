@@ -1050,8 +1050,8 @@ async function enginePro(){
     if(!currentActive||currentActive.period!==nextP){
       // Original AJJU_VIP-7_ANALYSIS_HISTORY adaptive scan logic.
       const history=list.slice(0,30).map(x=>parseInt(x.number,10)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
-      if(history.length<12){document.getElementById('res').innerText='WAIT';document.getElementById('res').className='pred-result SCAN';document.getElementById('n1').innerText='?';document.getElementById('n2').innerText='?';document.getElementById('nextP').innerText=nextP.slice(-4);const st=document.getElementById('analysisStatus');if(st)st.innerText='WAIT · '+history.length+'/12 RESULTS RECEIVED · ANALYSIS IN PROGRESS';lastProcessed=issue;return;}
-      const analysisStatus=document.getElementById('analysisStatus');if(analysisStatus)analysisStatus.innerText='12+ RESULTS READY · BIG/SMALL + NUMBER + COLOUR ANALYSIS RUNNING';
+      if(history.length===0){document.getElementById('res').innerText='NO DATA';document.getElementById('res').className='pred-result SCAN';document.getElementById('n1').innerText='?';document.getElementById('n2').innerText='?';document.getElementById('nextP').innerText=nextP.slice(-4);const st=document.getElementById('analysisStatus');if(st)st.innerText='RESULT API SE DATA NAHI MILA · CONNECTION CHECK KAREIN';lastProcessed=issue;return;}
+      const analysisStatus=document.getElementById('analysisStatus');if(analysisStatus)analysisStatus.innerText='DIRECT ANALYSIS · '+history.length+' RESULTS · BIG/SMALL + NUMBER + COLOUR';
       const score={BIG:0,SMALL:0,RED:0,GREEN:0};
       const numberScore=Array(10).fill(0);
       history.forEach((v,i)=>{

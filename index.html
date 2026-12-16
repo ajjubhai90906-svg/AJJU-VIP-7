@@ -377,8 +377,16 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
       <div class="admin-toolbar"><span id="adminWelcome">ADMIN CONNECTED</span><button class="admin-secondary" onclick="adminLogout()">LOGOUT</button></div>
       <div class="admin-section-title">CREATE NEW VIP KEY</div>
       <input id="newVipKey" class="admin-input" type="text" placeholder="NEW KEY (e.g. AJJU-VIP-002)">
-      <label class="admin-label" for="newVipExpiry">Expiry (optional)</label>
-      <input id="newVipExpiry" class="admin-input" type="datetime-local">
+      <label class="admin-label" for="newVipExpiryPreset">NEW KEY EXPIRY</label>
+      <select id="newVipExpiryPreset" class="admin-input" onchange="updateNewVipExpiryUI()">
+        <option value="none">No Expiry</option>
+        <option value="1h">1 Hour</option>
+        <option value="1d">1 Day</option>
+        <option value="3d">3 Days</option>
+        <option value="7d">7 Days</option>
+        <option value="custom">Custom Date &amp; Time</option>
+      </select>
+      <input id="newVipCustomExpiry" class="admin-input" type="datetime-local" style="display:none" aria-label="Custom VIP key expiry">
       <button class="admin-primary" onclick="createVipKey()">＋ CREATE KEY</button>
       <div class="admin-section-title admin-list-title">ALL VIP KEYS <button class="admin-secondary" onclick="loadVipKeys()">↻ REFRESH</button> <button class="admin-secondary danger" onclick="deleteAllVipKeys()">DELETE ALL</button></div>
       <div id="adminKeyList" class="admin-key-list">Loading keys...</div>
@@ -1466,14 +1474,32 @@ async function loadVipKeys(){
   }catch(e){list.textContent='Keys load nahi hui: '+e.message;}
 }
 function escapeAdminText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function updateNewVipExpiryUI(){
+  const preset=document.getElementById('newVipExpiryPreset').value;
+  const custom=document.getElementById('newVipCustomExpiry');
+  custom.style.display=preset==='custom'?'block':'none';
+}
 async function createVipKey(){
   const key=document.getElementById('newVipKey').value.trim();
-  const localExpiry=document.getElementById('newVipExpiry').value;
+  const preset=document.getElementById('newVipExpiryPreset').value;
+  const customExpiry=document.getElementById('newVipCustomExpiry').value;
   if(!key){adminMsg('New VIP key likhein.');return;}
+  let expires_at=null;
+  if(preset==='custom'){
+    if(!customExpiry){adminMsg('Custom expiry date/time select karein.');return;}
+    const customDate=new Date(customExpiry);
+    if(Number.isNaN(customDate.getTime())||customDate.getTime()<=Date.now()){adminMsg('Expiry future date/time honi chahiye.');return;}
+    expires_at=customDate.toISOString();
+  }else{
+    const durationMs={'1h':60*60*1000,'1d':24*60*60*1000,'3d':3*24*60*60*1000,'7d':7*24*60*60*1000}[preset];
+    if(durationMs)expires_at=new Date(Date.now()+durationMs).toISOString();
+  }
   try{
-    const expires_at=localExpiry?new Date(localExpiry).toISOString():null;
     await adminRequest('/rest/v1/vip_keys',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({key_code:key,status:'active',expires_at})});
-    document.getElementById('newVipKey').value='';document.getElementById('newVipExpiry').value='';
+    document.getElementById('newVipKey').value='';
+    document.getElementById('newVipExpiryPreset').value='none';
+    document.getElementById('newVipCustomExpiry').value='';
+    updateNewVipExpiryUI();
     adminMsg('VIP key create ho gayi.',true);await loadVipKeys();
   }catch(e){adminMsg('Key create nahi hui: '+e.message);}
 }

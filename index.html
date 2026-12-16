@@ -947,6 +947,33 @@ function updateStatsUI(){
   document.getElementById('confVal').innerText=conf+'%';
 }
 
+function backtestHistory(latestFirst){
+  // Walk-forward test: each old outcome is predicted only from results older than it.
+  const data=latestFirst.map(x=>Number(x.number)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+  const totals={size:0,sizeHit:0,color:0,colorHit:0,number:0,numberHit:0};
+  const end=Math.min(data.length,30);
+  for(let target=0;target<end-5;target++){
+    const train=data.slice(target+1,Math.min(end,target+16));
+    if(train.length<5)continue;
+    const side={BIG:0,SMALL:0},color={RED:0,GREEN:0},nums=Array(10).fill(0);
+    train.forEach((n,i)=>{
+      const w=(i<6?1.5:1)*Math.max(.55,1-i*.025);
+      side[n>=5?'BIG':'SMALL']+=w;
+      color[getDrawColor(n).main]+=w;
+      nums[n]+=w;
+    });
+    const actual=data[target],actualSide=actual>=5?'BIG':'SMALL',actualColor=getDrawColor(actual).main;
+    const pickSide=side.BIG===side.SMALL?'':(side.BIG>side.SMALL?'BIG':'SMALL');
+    const pickColor=color.RED===color.GREEN?'':(color.RED>color.GREEN?'RED':'GREEN');
+    const top=nums.map((v,n)=>({n,v})).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>x.n);
+    if(pickSide){totals.size++;if(pickSide===actualSide)totals.sizeHit++;}
+    if(pickColor){totals.color++;if(pickColor===actualColor)totals.colorHit++;}
+    totals.number++;if(top.includes(actual))totals.numberHit++;
+  }
+  const pct=(hit,total)=>total?Math.round(hit/total*100):null;
+  return {size:pct(totals.sizeHit,totals.size),color:pct(totals.colorHit,totals.color),number:pct(totals.numberHit,totals.number),samples:totals.number};
+}
+
 function getDrawColor(n){
   if(n===0) return {main:'RED',violet:true};
   if(n===5) return {main:'GREEN',violet:true};

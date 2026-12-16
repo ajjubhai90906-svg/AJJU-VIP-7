@@ -497,7 +497,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
           <div class="num-ball n2" id="n2">?</div>
         </div>
         <div class="pred-confidence">
-          <div class="conf-label">PAST WIN RATE</div>
+          <div class="conf-label">RECORDED HIT RATE</div>
           <div class="conf-bar"><div class="conf-fill" id="confFill" style="width:0%"></div></div>
           <div class="conf-val" id="confVal">0%</div>
         </div>
@@ -584,6 +584,33 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
         <div class="stat-card">
           <div class="stat-num gold" id="totalJackpot">0</div>
           <div class="stat-lbl">JACKPOT</div>
+        </div>
+      </div>
+
+      <div class="color-trend-card" id="accuracyTracker">
+        <div class="color-trend-head">
+          <span class="color-trend-title">📈 ACCURACY TRACKER</span>
+          <span class="color-trend-period">RECORDED RESULTS ONLY</span>
+        </div>
+        <div class="color-counts">
+          <div class="color-count"><b id="sizeAccuracy">BIG/SMALL: --</b></div>
+          <div class="color-count"><b id="numberAccuracy">NUMBER: --</b></div>
+          <div class="color-count"><b id="colorAccuracy">COLOUR: --</b></div>
+        </div>
+        <div class="color-note">Percentages are calculated from recorded outcomes, not guaranteed future chances.</div>
+      </div>
+
+      <div class="color-trend-card" id="liveHistoryChart">
+        <div class="color-trend-head">
+          <span class="color-trend-title">📊 LIVE RESULT CHART</span>
+          <span class="color-trend-period">LATEST 20 RECORDED</span>
+        </div>
+        <div id="historyChartBars" style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;align-items:end;min-height:94px"></div>
+        <div class="color-counts" style="margin-top:10px">
+          <div class="color-count"><b id="chartBig">BIG 0</b></div>
+          <div class="color-count"><b id="chartSmall">SMALL 0</b></div>
+          <div class="color-count"><b id="chartRed">RED 0</b></div>
+          <div class="color-count"><b id="chartGreen">GREEN 0</b></div>
         </div>
       </div>
 
@@ -954,6 +981,7 @@ function updateStatsUI(){
   const conf=total>0?Math.round((wins+jackpots)/total*100):0;
   document.getElementById('confFill').style.width=conf+'%';
   document.getElementById('confVal').innerText=conf+'%';
+  const trackerLabel=document.querySelector('.pred-confidence .conf-label');if(trackerLabel)trackerLabel.title='Historical recorded hit rate only; not a prediction probability.';
 }
 
 function backtestHistory(latestFirst){
@@ -1067,6 +1095,9 @@ async function enginePro(){
       s:sz,
       color:actualColor,
       colorResult:colorWon?'WIN':'LOSS',
+      numberWon:numberWon,
+      sizeWon:sizeWon,
+      colorWon:colorWon,
       res:statusHTML,
       type:statusType,
       full:issue
@@ -1079,6 +1110,7 @@ async function enginePro(){
 
     updateTable();
     updateStatsUI();
+    renderAccuracyTracker();
   }
 }
 
@@ -1123,6 +1155,26 @@ async function enginePro(){
   } catch(e){
     document.getElementById('nextP').innerText='----';
   }
+}
+
+function renderAccuracyTracker(){
+  const rows=historyData.slice(0,50);
+  const pct=(hits,total)=>total?Math.round(hits/total*100)+'%':'--';
+  const count=(key)=>rows.filter(r=>r[key]===true).length;
+  const sizeTotal=rows.filter(r=>typeof r.sizeWon==='boolean').length;
+  const numberTotal=rows.filter(r=>typeof r.numberWon==='boolean').length;
+  const colorTotal=rows.filter(r=>typeof r.colorWon==='boolean').length;
+  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  put('sizeAccuracy','BIG/SMALL: '+pct(count('sizeWon'),sizeTotal));
+  put('numberAccuracy','NUMBER: '+pct(count('numberWon'),numberTotal));
+  put('colorAccuracy','COLOUR: '+pct(count('colorWon'),colorTotal));
+  const recent=rows.slice(0,20);
+  const nums=recent.map(r=>Number(r.num)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+  const big=nums.filter(n=>n>=5).length,small=nums.length-big;
+  const red=nums.filter(n=>getDrawColor(n).main==='RED').length,green=nums.length-red;
+  put('chartBig','BIG '+big);put('chartSmall','SMALL '+small);put('chartRed','RED '+red);put('chartGreen','GREEN '+green);
+  const bars=document.getElementById('historyChartBars');
+  if(bars)bars.innerHTML=nums.slice().reverse().map((n,i)=>'<div style="display:flex;flex-direction:column;align-items:center;justify-content:end;height:88px;gap:4px"><span style="font:700 10px Orbitron;color:var(--text)">'+n+'</span><div style="width:100%;height:'+Math.max(12,(n+1)*6)+'px;border-radius:5px 5px 2px 2px;background:'+(getDrawColor(n).main==='RED'?'#ff4545':'#20d879')+';box-shadow:0 0 8px '+(getDrawColor(n).main==='RED'?'rgba(255,69,69,.35)':'rgba(32,216,121,.35)')+'"></div></div>').join('')||'<div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:10px">WAITING FOR RECORDED RESULTS</div>';
 }
 
 function updateTable(){

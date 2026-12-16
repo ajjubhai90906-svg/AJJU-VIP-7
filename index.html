@@ -863,14 +863,11 @@ async function checkAuth(){
   if(!key){err.style.color='#ff4444';err.innerText='ENTER YOUR VIP KEY';return;}
   err.style.color='#cbb7e8';err.innerText='CHECKING VIP KEY...';
   try{
-    const params=new URLSearchParams({select:'key_code,status,expires_at',key_code:'eq.'+key,status:'eq.active',limit:'1'});
-    const response=await fetch(SUPABASE_URL+'/rest/v1/vip_keys?'+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}});
+    const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/verify_vip_key',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({p_key:key})});
     if(!response.ok)throw new Error('KEY SERVICE HTTP '+response.status);
-    const rows=await response.json();
-    const record=Array.isArray(rows)?rows[0]:null;
-    if(!record)throw new Error('INVALID OR BLOCKED KEY');
-    if(record.expires_at&&new Date(record.expires_at).getTime()<=Date.now())throw new Error('VIP KEY EXPIRED');
-    activeVipKeyRecord=record;
+    const valid=await response.json();
+    if(valid!==true)throw new Error('INVALID OR BLOCKED KEY');
+    activeVipKeyRecord={key_code:key,expires_at:null};
     err.style.color='#00c850';err.innerText='⚡ PROTOCOL ACTIVATED...';
     setTimeout(()=>{
       document.getElementById('login').style.display='none';

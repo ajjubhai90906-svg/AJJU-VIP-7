@@ -1048,37 +1048,24 @@ async function enginePro(){
 
     const nextP=(BigInt(issue)+1n).toString();
     if(!currentActive||currentActive.period!==nextP){
-      // AJJU-style adaptive analysis: compare short-term momentum with the
-      // longer baseline, account for streaks, and allow a genuine NO CLEAR signal.
-      const history=list.slice(0,30).map(x=>parseInt(x.number,10)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
-      if(history.length<10){document.getElementById('res').innerText='WAIT';document.getElementById('res').className='pred-result SCAN';document.getElementById('n1').innerText='?';document.getElementById('n2').innerText='?';document.getElementById('nextP').innerText=nextP.slice(-4);const st=document.getElementById('analysisStatus');if(st)st.innerText='WAIT · '+history.length+'/10 RESULTS RECEIVED · ANALYSIS IN PROGRESS';lastProcessed=issue;return;}
-      const analysisStatus=document.getElementById('analysisStatus');if(analysisStatus)analysisStatus.innerText='10+ RESULTS READY · BIG/SMALL + NUMBER + COLOUR ANALYSIS RUNNING';
-      const score={BIG:0,SMALL:0,RED:0,GREEN:0};
-      const numberScore=Array(10).fill(0);
-      history.forEach((v,i)=>{
-        const shortWeight=i<8?1.65:0.72;
-        const decay=Math.max(0.48,1-(i*0.018));
-        const w=shortWeight*decay;
-        score[v>=5?'BIG':'SMALL']+=w;
-        score[getDrawColor(v).main]+=w;
-        numberScore[v]+=w;
-      });
-      // A long same-side streak reduces confidence rather than blindly chasing it.
-      const latestSide=history[0]>=5?'BIG':'SMALL';
-      let streak=0;for(const v of history){if((v>=5?'BIG':'SMALL')!==latestSide)break;streak++;}
-      if(streak>=3) score[latestSide]-=Math.min(1.8,(streak-2)*0.42);
-      const sizeTotal=score.BIG+score.SMALL;
-      const sizeGap=Math.abs(score.BIG-score.SMALL);
-      const sizeConfidence=sizeTotal?sizeGap/sizeTotal:0;
-      const trend=score.BIG===score.SMALL?latestSide:(score.BIG>score.SMALL?'BIG':'SMALL');
-      // Rank all digits using recency plus a small smoothing factor; avoid a fixed pair.
-      const ranked=[0,1,2,3,4,5,6,7,8,9].sort((a,b)=>numberScore[b]-numberScore[a]);
-      const n1=ranked[0], n2=ranked.find(v=>v!==n1) ?? ranked[1];
-      const colorTotal=score.RED+score.GREEN;
-      const colorGap=Math.abs(score.RED-score.GREEN);
+      // Restored the earlier AJJU VIP-7 scan logic from the user's saved
+      // AJJU VIP-7.html version. Keep current VIP auth and result tracking intact.
+      const seed=parseInt(issue.slice(-3),10);
+      const history=list.slice(0,10).map(x=>parseInt(x.number,10)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+      if(history.length<1) throw new Error('No valid draw history received');
+      const bigBias=history.filter(n=>n>=5).length;
+      const trend=(seed%2===0)?(bigBias>=5?'BIG':'SMALL'):(history[0]>=5?'SMALL':'BIG');
+      let n1,n2;
+      if(trend==='BIG'){
+        n1=[5,6,7,8,9][(seed+history[0])%5];
+        n2=[0,1,2,3,4][(seed*3)%5];
+      }else{
+        n1=[0,1,2,3,4][(seed+history[0])%5];
+        n2=[5,6,7,8,9][(seed*7)%5];
+      }
       const latestColor=getDrawColor(history[0]).main;
-      const colorPick=score.RED===score.GREEN?latestColor:(score.RED>score.GREEN?'RED':'GREEN');
-      currentActive={period:nextP,size:trend,n1,n2,color:colorPick};
+      currentActive={period:nextP,size:trend,n1,n2,color:latestColor};
+      const cp=document.getElementById('colourPrediction');if(cp)cp.innerText='NEXT COLOUR SIGNAL: '+latestColor;
       const resEl=document.getElementById('res');
       resEl.innerText=trend;
       resEl.className='pred-result '+trend;

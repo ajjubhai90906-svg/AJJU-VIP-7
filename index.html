@@ -380,7 +380,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
       <label class="admin-label" for="newVipExpiry">Expiry (optional)</label>
       <input id="newVipExpiry" class="admin-input" type="datetime-local">
       <button class="admin-primary" onclick="createVipKey()">＋ CREATE KEY</button>
-      <div class="admin-section-title admin-list-title">ALL VIP KEYS <button class="admin-secondary" onclick="loadVipKeys()">↻ REFRESH</button></div>
+      <div class="admin-section-title admin-list-title">ALL VIP KEYS <button class="admin-secondary" onclick="loadVipKeys()">↻ REFRESH</button> <button class="admin-secondary danger" onclick="deleteAllVipKeys()">DELETE ALL</button></div>
       <div id="adminKeyList" class="admin-key-list">Loading keys...</div>
     </div>
     <div id="adminMessage" class="admin-message"></div>
@@ -1460,6 +1460,7 @@ async function createVipKey(){
 async function toggleVipKey(id,status){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status})});adminMsg('Key status update ho gaya.',true);await loadVipKeys();}catch(e){adminMsg('Status update error: '+e.message);}}
 async function editVipExpiry(id){const value=prompt('Expiry date/time daalein (YYYY-MM-DDTHH:MM). Khali chhodne ke liye Cancel karein; NO EXPIRY button alag hai.');if(!value)return;const date=new Date(value);if(Number.isNaN(date.getTime())){adminMsg('Date format sahi nahi hai.');return;}try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:date.toISOString()})});adminMsg('Expiry update ho gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry update error: '+e.message);}}
 async function removeVipExpiry(id){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:null})});adminMsg('Expiry hata di gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry remove error: '+e.message);}}
+async function deleteAllVipKeys(){if(!adminAccessToken){adminMsg("Pehle Admin Login karein.");return;}if(!confirm("WARNING: Sabhi purani VIP keys permanently delete hongi. Kya aap sure hain?"))return;try{const rows=await adminRequest("/rest/v1/vip_keys?select=id");if(!Array.isArray(rows)||rows.length===0){adminMsg("Delete karne ke liye koi VIP key nahi hai.",true);await loadVipKeys();return;}await adminRequest("/rest/v1/vip_keys?id=not.is.null",{method:"DELETE",headers:{Prefer:"return=minimal"}});adminMsg("Sabhi purani VIP keys delete ho gayi hain.",true);await loadVipKeys();}catch(e){adminMsg("Delete all error: "+e.message);}}
 async function deleteVipKey(id){if(!confirm('Is VIP key ko permanently delete karein?'))return;try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});adminMsg('VIP key delete ho gayi.',true);await loadVipKeys();}catch(e){adminMsg('Delete error: '+e.message);}}
 
 </script>

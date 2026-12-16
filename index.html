@@ -687,7 +687,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
       <div class="key-status-card">
         <div class="ks-row">
           <div class="ks-label">LICENSE KEY</div>
-          <div class="ks-val gold">152008</div>
+          <div class="ks-val gold" id="activeLicenseKey">—</div>
         </div>
         <div class="ks-row">
           <div class="ks-label">STATUS</div>
@@ -699,7 +699,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
         </div>
         <div class="ks-row">
           <div class="ks-label">VALID UNTIL</div>
-          <div class="ks-val">LIFETIME</div>
+          <div class="ks-val" id="activeLicenseExpiry">—</div>
         </div>
         <div class="ks-row">
           <div class="ks-label">SERVER</div>
@@ -855,23 +855,33 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
   frame();
 })();
 
-// === AUTH ===
-function checkAuth(){
+// === VIP KEY AUTH: keys are managed from the Admin Panel ===
+let activeVipKeyRecord=null;
+async function checkAuth(){
   const key=document.getElementById('passInput').value.trim();
   const err=document.getElementById('err');
-  if(key==="152008"){
-    err.style.color='#00c850';
-    err.innerText='⚡ PROTOCOL ACTIVATED...';
+  if(!key){err.style.color='#ff4444';err.innerText='ENTER YOUR VIP KEY';return;}
+  err.style.color='#cbb7e8';err.innerText='CHECKING VIP KEY...';
+  try{
+    const params=new URLSearchParams({select:'key_code,status,expires_at',key_code:'eq.'+key,status:'eq.active',limit:'1'});
+    const response=await fetch(SUPABASE_URL+'/rest/v1/vip_keys?'+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}});
+    if(!response.ok)throw new Error('KEY SERVICE HTTP '+response.status);
+    const rows=await response.json();
+    const record=Array.isArray(rows)?rows[0]:null;
+    if(!record)throw new Error('INVALID OR BLOCKED KEY');
+    if(record.expires_at&&new Date(record.expires_at).getTime()<=Date.now())throw new Error('VIP KEY EXPIRED');
+    activeVipKeyRecord=record;
+    err.style.color='#00c850';err.innerText='⚡ PROTOCOL ACTIVATED...';
     setTimeout(()=>{
       document.getElementById('login').style.display='none';
-      const app=document.getElementById('app');
-      app.style.display='flex';
+      const app=document.getElementById('app');app.style.display='flex';
       document.getElementById('fab').style.display='flex';
+      const keyEl=document.getElementById('activeLicenseKey');if(keyEl)keyEl.textContent=record.key_code;
+      const expiryEl=document.getElementById('activeLicenseExpiry');if(expiryEl)expiryEl.textContent=record.expires_at?new Date(record.expires_at).toLocaleString():'NO EXPIRY';
       startEngine();
-    },900);
-  } else {
-    err.style.color='#ff4444';
-    err.innerText='✕ ACCESS DENIED! INVALID KEY';
+    },700);
+  }catch(e){
+    err.style.color='#ff4444';err.innerText=e.message.includes('KEY SERVICE')?'KEY SERVER ERROR — ADMIN CHECK REQUIRED':'✕ '+e.message;
     document.getElementById('passInput').style.borderColor='#ff4444';
     setTimeout(()=>{document.getElementById('passInput').style.borderColor='';},1500);
   }
@@ -1431,7 +1441,7 @@ async function loadVipKeys(){
       const safeId=String(row.id).replace(/[^a-f0-9-]/gi,'');
       const expiry=row.expires_at?new Date(row.expires_at).toLocaleString():'No expiry';
       const status=row.status==='active'?'ACTIVE':'BLOCKED';
-      return `<div class="admin-key-row"><div class="admin-key-top"><span class="admin-key-code">${escapeAdminText(row.key_code)}</span><span class="admin-status ${row.status==='active'?'':'blocked'}">${status}</span></div><div class="admin-key-meta">Expiry: ${escapeAdminText(expiry)}</div><div class="admin-key-actions"><button onclick="toggleVipKey('${safeId}','${row.status==='active'?'blocked':'active'}')">${row.status==='active'?'BLOCK':'UNBLOCK'}</button><button onclick="editVipExpiry('${safeId}')">SET EXPIRY</button><button class="danger" onclick="removeVipExpiry('${safeId}')">NO EXPIRY</button></div></div>`;
+      return `<div class="admin-key-row"><div class="admin-key-top"><span class="admin-key-code">${escapeAdminText(row.key_code)}</span><span class="admin-status ${row.status==='active'?'':'blocked'}">${status}</span></div><div class="admin-key-meta">Expiry: ${escapeAdminText(expiry)}</div><div class="admin-key-actions"><button onclick="toggleVipKey('${safeId}','${row.status==='active'?'blocked':'active'}')">${row.status==='active'?'BLOCK':'UNBLOCK'}</button><button onclick="editVipExpiry('${safeId}')">SET EXPIRY</button><button class="danger" onclick="removeVipExpiry('${safeId}')">NO EXPIRY</button><button class="danger" onclick="deleteVipKey('${safeId}')">DELETE</button></div></div>`;
     }).join('');
   }catch(e){list.textContent='Keys load nahi hui: '+e.message;}
 }
@@ -1450,6 +1460,7 @@ async function createVipKey(){
 async function toggleVipKey(id,status){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status})});adminMsg('Key status update ho gaya.',true);await loadVipKeys();}catch(e){adminMsg('Status update error: '+e.message);}}
 async function editVipExpiry(id){const value=prompt('Expiry date/time daalein (YYYY-MM-DDTHH:MM). Khali chhodne ke liye Cancel karein; NO EXPIRY button alag hai.');if(!value)return;const date=new Date(value);if(Number.isNaN(date.getTime())){adminMsg('Date format sahi nahi hai.');return;}try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:date.toISOString()})});adminMsg('Expiry update ho gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry update error: '+e.message);}}
 async function removeVipExpiry(id){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:null})});adminMsg('Expiry hata di gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry remove error: '+e.message);}}
+async function deleteVipKey(id){if(!confirm('Is VIP key ko permanently delete karein?'))return;try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});adminMsg('VIP key delete ho gayi.',true);await loadVipKeys();}catch(e){adminMsg('Delete error: '+e.message);}}
 
 </script>
 

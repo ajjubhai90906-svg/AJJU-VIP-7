@@ -1,0 +1,1456 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AJJU VIP-7</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #8a2be2;
+  --gold2: #0a357d;
+  --gold3: #082a63;
+  --red: #e03030;
+  --red2: #ff4444;
+  --red3: #c02020;
+  --bg: #060608;
+  --bg2: #0c0c10;
+  --bg3: #12121a;
+  --bg4: #1a1a24;
+  --glass: rgba(255,255,255,0.04);
+  --glass2: rgba(255,255,255,0.07);
+  --border: rgba(240,192,64,0.2);
+  --border2: rgba(240,192,64,0.4);
+  --text: #f0ece0;
+  --muted: #887060;
+  --glow-gold: 0 0 20px rgba(240,192,64,0.3), 0 0 40px rgba(240,192,64,0.1);
+  --glow-red: 0 0 20px rgba(224,48,48,0.4), 0 0 40px rgba(224,48,48,0.15);
+  --glow-gold-btn: 0 0 15px rgba(240,192,64,0.5), 0 0 30px rgba(240,192,64,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;color:var(--text);overflow:hidden;}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* LOGIN */
+#login{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:var(--bg);}
+.login-bg-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(240,192,64,0.08) 0%,transparent 70%);pointer-events:none;}
+.login-logo-wrap{text-align:center;margin-bottom:32px;position:relative;}
+.login-crown{font-size:48px;margin-bottom:8px;filter:drop-shadow(0 0 20px rgba(240,192,64,0.6));}
+.login-title{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;letter-spacing:4px;color:var(--gold);text-shadow:var(--glow-gold);}
+.login-sub{font-size:13px;letter-spacing:6px;color:var(--muted);margin-top:4px;}
+.login-card{width:100%;max-width:340px;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.login-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.lc-label{font-size:11px;letter-spacing:4px;color:var(--gold);margin-bottom:20px;text-align:center;}
+.lc-divider{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.lc-divider-line{flex:1;height:1px;background:var(--border);}
+.lc-divider-text{font-size:10px;letter-spacing:3px;color:var(--muted);}
+.key-input{width:100%;padding:16px 18px;background:#000;border:1px solid var(--border);border-radius:12px;color:var(--gold);font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:3px;text-align:center;outline:none;transition:0.3s;margin-bottom:16px;}
+.key-input::placeholder{color:rgba(240,192,64,0.3);font-size:11px;}
+.key-input:focus{border-color:var(--gold);box-shadow:0 0 0 1px rgba(240,192,64,0.3),inset 0 0 20px rgba(240,192,64,0.05);}
+.activate-btn{width:100%;padding:17px;background:linear-gradient(135deg,var(--gold3) 0%,var(--gold) 50%,var(--gold3) 100%);border:none;border-radius:12px;color:#000;font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;letter-spacing:3px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}
+.activate-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:0.5s;}
+.activate-btn:hover::before{left:100%;}
+.activate-btn:active{transform:scale(0.97);}
+.login-err{font-size:12px;letter-spacing:2px;text-align:center;min-height:20px;margin-top:10px;font-weight:700;}
+.login-contact{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;color:var(--muted);font-size:12px;letter-spacing:2px;text-decoration:none;padding:10px 20px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:0.3s;}
+.login-contact:hover{border-color:var(--border);color:var(--gold);}
+.badge-row{display:flex;gap:8px;justify-content:center;margin-bottom:24px;}
+.badge{padding:5px 12px;border-radius:20px;font-size:10px;letter-spacing:2px;font-weight:700;}
+.badge-gold{background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.3);color:var(--gold);}
+.badge-red{background:rgba(224,48,48,0.1);border:1px solid rgba(224,48,48,0.3);color:var(--red2);}
+
+/* APP SHELL */
+#app{position:fixed;inset:0;display:none;flex-direction:column;z-index:10;}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;background:linear-gradient(180deg,rgba(6,6,8,0.98) 0%,rgba(6,6,8,0.90) 100%);border-bottom:1px solid var(--border);position:relative;z-index:50;flex-shrink:0;}
+.header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent);}
+.h-left{display:flex;align-items:center;gap:10px;}
+.h-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold3),var(--gold));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--glow-gold-btn);}
+.h-title{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;color:var(--gold);letter-spacing:2px;line-height:1;text-shadow:0 0 10px rgba(240,192,64,0.4);}
+.h-sub{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:2px;}
+.h-right{display:flex;align-items:center;gap:10px;}
+.live-dot{display:flex;align-items:center;gap:6px;padding:5px 10px;background:rgba(0,200,80,0.1);border:1px solid rgba(0,200,80,0.3);border-radius:20px;}
+.live-dot-pulse{width:7px;height:7px;background:#00c850;border-radius:50%;animation:pulse-live 1.5s infinite;}
+@keyframes pulse-live{0%,100%{box-shadow:0 0 0 0 rgba(0,200,80,0.6);}50%{box-shadow:0 0 0 5px rgba(0,200,80,0);}}
+.live-text{font-size:9px;font-weight:700;letter-spacing:2px;color:#00c850;}
+.menu-btn{width:36px;height:36px;background:var(--glass);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:0.2s;}
+.menu-btn:active{transform:scale(0.9);}
+.menu-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;}
+
+/* DROPDOWN MENU */
+#dropdown{position:fixed;top:60px;right:12px;width:240px;background:rgba(12,12,16,0.97);border:1px solid var(--border2);border-radius:16px;z-index:200;display:none;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.8),0 0 30px rgba(240,192,64,0.1);animation:dropIn 0.25s ease;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-10px) scale(0.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+.dd-header{padding:14px 16px 10px;border-bottom:1px solid var(--border);}
+.dd-title{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;}
+.dd-sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:2px;}
+.dd-item{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;transition:0.2s;border-bottom:1px solid rgba(255,255,255,0.04);}
+.dd-item:hover{background:var(--glass2);}
+.dd-item:last-child{border-bottom:none;}
+.dd-item-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.dd-item-text{flex:1;}
+.dd-item-label{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text);}
+.dd-item-desc{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:1px;}
+.dd-item-arrow{font-size:10px;color:var(--muted);}
+.dd-item.danger .dd-item-label{color:var(--red2);}
+.dd-version-bar{padding:10px 16px;background:rgba(0,0,0,0.3);display:flex;justify-content:space-between;align-items:center;}
+.dd-version-text{font-size:10px;color:var(--muted);letter-spacing:1px;}
+.dd-version-val{font-size:10px;color:var(--gold);letter-spacing:1px;}
+
+/* BOTTOM NAV */
+.bottom-nav{display:flex;background:rgba(6,6,8,0.97);border-top:1px solid var(--border);padding:8px 0 12px;flex-shrink:0;position:relative;z-index:30;}
+.bottom-nav::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;transition:0.2s;position:relative;}
+.nav-item.active .nav-icon{color:var(--gold);text-shadow:0 0 10px rgba(240,192,64,0.6);}
+.nav-item.active .nav-label{color:var(--gold);}
+.nav-item.active::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:30px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:1px;}
+.nav-icon{font-size:22px;color:var(--muted);transition:0.2s;}
+.nav-label{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700;transition:0.2s;}
+.nav-badge{position:absolute;top:3px;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:8px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+
+/* CONTENT */
+.content-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative;z-index:10;}
+.content-area::-webkit-scrollbar{width:0;}
+.panel{display:none;padding:12px;}
+.panel.active{display:block;}
+
+/* DASHBOARD */
+.period-row{display:flex;gap:10px;margin-bottom:12px;}
+.period-card{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:14px;position:relative;overflow:hidden;}
+.period-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.pc-label{font-size:9px;letter-spacing:3px;color:var(--muted);margin-bottom:6px;}
+.pc-val{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:var(--gold);text-shadow:0 0 15px rgba(240,192,64,0.4);}
+.pc-val.green{color:#00c850;text-shadow:0 0 15px rgba(0,200,80,0.4);}
+.pc-val.red{color:var(--red2);text-shadow:0 0 15px rgba(224,48,48,0.4);}
+
+.pred-card{background:var(--bg2);border:1px solid var(--border2);border-radius:24px;padding:24px 20px;margin-bottom:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.pred-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(240,192,64,0.06) 0%,transparent 60%);}
+.pred-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--red),var(--gold),transparent);}
+.pred-label{font-size:9px;letter-spacing:4px;color:var(--muted);}
+.pred-result{font-family:'Orbitron',sans-serif;font-size:62px;font-weight:900;letter-spacing:-2px;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);}
+.pred-result.BIG{color:var(--red2);text-shadow:0 0 30px rgba(255,68,68,0.6),0 0 60px rgba(255,68,68,0.2);}
+.pred-result.SMALL{color:#00c850;text-shadow:0 0 30px rgba(0,200,80,0.6),0 0 60px rgba(0,200,80,0.2);}
+.pred-result.SCAN{color:var(--muted);}
+.num-row{display:flex;gap:20px;}
+.num-ball{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,0.1) 0%,#000 100%);border:3px solid var(--gold3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.1);transition:all 0.4s;}
+.num-ball.n2{border-color:#888;color:#ccc;}
+.pred-confidence{display:flex;align-items:center;gap:8px;width:100%;}
+.conf-label{font-size:9px;letter-spacing:2px;color:var(--muted);}
+.conf-bar{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold));border-radius:2px;transition:width 1s ease;}
+.conf-val{font-size:10px;font-weight:700;color:var(--gold);}
+
+.stats-row{display:flex;gap:8px;margin-bottom:12px;}
+.stat-card{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:12px 10px;text-align:center;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;}
+.stat-num.gold{color:var(--gold);}
+.stat-num.green{color:#00c850;}
+.stat-num.red{color:var(--red2);}
+.stat-lbl{font-size:9px;letter-spacing:2px;color:var(--muted);}
+
+
+.color-trend-card{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:16px;margin:0 0 12px;}
+.color-trend-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.color-trend-title{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--gold);}
+.color-trend-period{font-size:8px;letter-spacing:1px;color:var(--muted);}
+.color-pick{text-align:center;font-family:'Orbitron',sans-serif;font-size:25px;font-weight:900;letter-spacing:2px;margin:8px 0 14px;color:var(--muted);}
+.color-pick.RED{color:#ff4545;text-shadow:0 0 16px rgba(255,69,69,.45);}
+.color-pick.GREEN{color:#20d879;text-shadow:0 0 16px rgba(32,216,121,.4);}
+.color-pick.NEUTRAL{color:var(--gold);}
+.color-counts{display:flex;justify-content:space-around;gap:8px;}
+.color-count{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text);}
+.color-dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.red-dot{background:#ff4545;box-shadow:0 0 8px #ff4545;}.green-dot{background:#20d879;box-shadow:0 0 8px #20d879;}.violet-dot{background:#a66bff;box-shadow:0 0 8px #a66bff;}
+.color-streak{text-align:center;font-size:10px;color:var(--muted);margin-top:12px;}
+.color-note{text-align:center;font-size:9px;line-height:1.5;color:var(--muted);margin-top:8px;}
+
+/* SESSION TABLE */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.section-title{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);}
+.section-badge{padding:3px 8px;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.2);border-radius:6px;font-size:9px;letter-spacing:1px;color:var(--gold);}
+.session-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.session-box table{width:100%;border-collapse:collapse;}
+.session-box thead tr{border-bottom:1px solid var(--border);}
+.session-box th{padding:11px 10px;font-size:9px;letter-spacing:2px;color:var(--muted);text-align:center;background:rgba(0,0,0,0.3);}
+.session-box td{padding:12px 10px;text-align:center;font-size:13px;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.04);letter-spacing:1px;}
+.tag-win{color:#39ff14;text-shadow:0 0 8px #39ff14,0 0 16px #39ff14;}
+.tag-loss{color:#ff3030;text-shadow:0 0 8px #ff3030,0 0 16px #ff3030;}
+.tag-jackpot{background:rgba(255,255,0,.12);color:#ffff33;text-shadow:0 0 8px #ff0,0 0 16px #ff0;padding:3px 8px;border-radius:6px;font-size:11px;border:1px solid #ff0;}
+.tag-pending{color:var(--muted);}
+.shimmer-row td{background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* TELEGRAM */
+.tg-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:12px;position:relative;overflow:hidden;}
+.tg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#0088cc,transparent);}
+.tg-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.tg-icon{width:52px;height:52px;background:linear-gradient(135deg,#0088cc,#00aaff);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 20px rgba(0,136,204,0.4);}
+.tg-info{flex:1;}
+.tg-name{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--text);letter-spacing:1px;}
+.tg-handle{font-size:11px;color:#0088cc;letter-spacing:1px;margin-top:2px;}
+.tg-members{display:flex;align-items:center;gap:6px;margin-top:4px;}
+.tg-members-dot{width:6px;height:6px;background:#00c850;border-radius:50%;animation:pulse-live 1.5s infinite;}
+.tg-members-text{font-size:10px;color:var(--muted);}
+.tg-join-btn{width:100%;padding:14px;background:linear-gradient(135deg,#005588,#0088cc);border:none;border-radius:12px;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.tg-join-btn:active{transform:scale(0.97);}
+.tg-join-btn:hover{filter:brightness(1.1);}
+.announce-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px;}
+.ann-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ann-dot{width:8px;height:8px;background:var(--red2);border-radius:50%;animation:pulse-live 1s infinite;}
+.ann-title{font-size:10px;letter-spacing:3px;color:var(--red2);font-weight:700;}
+.ann-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.ann-item:last-child{border-bottom:none;padding-bottom:0;}
+.ann-text{font-size:13px;color:var(--text);letter-spacing:0.5px;line-height:1.5;}
+.ann-time{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px;}
+
+/* ACCOUNT */
+.profile-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:24px 20px;margin-bottom:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.profile-avatar{width:80px;height:80px;background:linear-gradient(135deg,var(--gold3),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 30px rgba(240,192,64,0.4),0 0 60px rgba(240,192,64,0.1);}
+.profile-name{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:var(--gold);letter-spacing:2px;}
+.profile-role{font-size:11px;letter-spacing:4px;color:var(--muted);}
+.profile-stats{display:flex;gap:24px;}
+.ps-item{text-align:center;}
+.ps-val{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:var(--text);}
+.ps-label{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:2px;}
+.ps-divider{width:1px;background:var(--border);}
+.key-status-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;}
+.ks-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.ks-row:last-child{border-bottom:none;padding-bottom:0;}
+.ks-label{font-size:11px;letter-spacing:2px;color:var(--muted);}
+.ks-val{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--text);}
+.ks-val.active{color:#00c850;}
+.ks-val.gold{color:var(--gold);}
+.logout-btn{width:100%;padding:14px;background:rgba(224,48,48,0.1);border:1px solid rgba(224,48,48,0.3);border-radius:12px;color:var(--red2);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;cursor:pointer;transition:0.2s;}
+.logout-btn:active{transform:scale(0.97);background:rgba(224,48,48,0.2);}
+
+/* SETTINGS */
+.settings-section{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.settings-section-title{padding:12px 16px;font-size:9px;letter-spacing:3px;color:var(--muted);background:rgba(0,0,0,0.2);border-bottom:1px solid var(--border);}
+.setting-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.setting-item:last-child{border-bottom:none;}
+.si-left{display:flex;align-items:center;gap:12px;}
+.si-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.si-text{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text);}
+.si-desc{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:1px;}
+.toggle{width:46px;height:26px;background:rgba(255,255,255,0.1);border-radius:13px;position:relative;cursor:pointer;transition:0.3s;flex-shrink:0;}
+.toggle.on{background:linear-gradient(135deg,var(--gold3),var(--gold));box-shadow:0 0 10px rgba(240,192,64,0.4);}
+.toggle-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:0.3s;box-shadow:0 2px 6px rgba(0,0,0,0.4);}
+.toggle.on .toggle-knob{left:23px;}
+.save-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold3),var(--gold));border:none;border-radius:14px;color:#000;font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;letter-spacing:3px;cursor:pointer;transition:0.2s;margin-top:4px;box-shadow:var(--glow-gold-btn);}
+.save-btn:active{transform:scale(0.97);}
+
+/* HISTORY */
+.history-search{display:flex;gap:8px;margin-bottom:12px;}
+.h-search-input{flex:1;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:1px;outline:none;}
+.h-search-input:focus{border-color:var(--gold);}
+.h-search-input::placeholder{color:var(--muted);}
+.filter-btn{padding:12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--gold);font-size:17px;cursor:pointer;}
+.history-filters{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.history-filters::-webkit-scrollbar{display:none;}
+.hf-btn{padding:7px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:700;cursor:pointer;white-space:nowrap;transition:0.2s;font-family:'Rajdhani',sans-serif;}
+.hf-btn.active{background:rgba(240,192,64,0.1);border-color:var(--border2);color:var(--gold);}
+.timeline-item{display:flex;gap:12px;margin-bottom:12px;}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;gap:0;}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.tl-dot.win{background:#00c850;box-shadow:0 0 8px rgba(0,200,80,0.6);}
+.tl-dot.loss{background:var(--red2);box-shadow:0 0 8px rgba(255,68,68,0.6);}
+.tl-dot.jackpot{background:var(--gold);box-shadow:0 0 8px rgba(240,192,64,0.6);}
+.tl-line{flex:1;width:1px;background:rgba(255,255,255,0.06);}
+.tl-card{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+.tl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.tl-period{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold);}
+.tl-status{}
+.tl-body{display:flex;align-items:center;justify-content:space-between;}
+.tl-detail{font-size:12px;color:var(--muted);}
+.tl-result{font-size:13px;font-weight:700;letter-spacing:1px;}
+.tl-result.win{color:#00c850;}
+.tl-result.loss{color:var(--red2);}
+.tl-result.jackpot{color:var(--gold);}
+
+/* FAB */
+.fab{position:fixed;bottom:80px;right:16px;width:50px;height:50px;background:linear-gradient(135deg,var(--red3),var(--red));border-radius:50%;display:none;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:40;box-shadow:var(--glow-red),0 10px 30px rgba(0,0,0,0.5);transition:0.2s;border:none;}
+.fab:active{transform:scale(0.9);}
+
+/* TOAST */
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(12,12,16,0.97);border:1px solid var(--border2);border-radius:12px;padding:12px 20px;font-size:12px;letter-spacing:2px;font-weight:700;color:var(--gold);z-index:300;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ANIMATIONS */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.panel.active > *{animation:fadeSlideUp 0.4s ease forwards;}
+.panel.active > *:nth-child(2){animation-delay:0.05s;}
+.panel.active > *:nth-child(3){animation-delay:0.1s;}
+.panel.active > *:nth-child(4){animation-delay:0.15s;}
+.panel.active > *:nth-child(5){animation-delay:0.2s;}
+
+/* scrollbar for panels */
+.content-area{scrollbar-width:none;}
+
+
+/* AJJU VIP-7 cyber payment panel */
+.budget-card{margin:14px 0;padding:16px;border:1px solid rgba(151,71,255,.78);border-radius:15px;background:linear-gradient(140deg,rgba(20,10,43,.98),rgba(5,8,24,.99) 55%,rgba(10,18,42,.98));box-shadow:0 0 24px rgba(139,65,255,.24),inset 0 0 24px rgba(0,190,255,.07)}
+.budget-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;letter-spacing:1px;color:#d6a8ff;text-shadow:0 0 10px rgba(158,85,255,.65)}
+.budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.budget-cell{padding:10px 6px;text-align:center;background:linear-gradient(145deg,rgba(122,62,210,.17),rgba(0,174,255,.09));border:1px solid rgba(151,104,255,.3);border-radius:10px}
+.budget-value{font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:#e7d5ff;text-shadow:0 0 9px rgba(164,105,255,.48)}
+.budget-label{font-size:10px;color:#b8a4d9;letter-spacing:.7px;margin-top:4px}
+.budget-note{font-size:11px;line-height:1.5;color:#c4b6dc;margin-top:11px}
+.budget-actions{display:flex;gap:8px;margin-top:11px}
+.budget-actions button{flex:1;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:9px;background:rgba(255,255,255,.07);color:#fff;font:600 12px Rajdhani,sans-serif}
+.budget-status{font-size:12px;margin-top:9px;color:#83dcff;line-height:1.6;overflow-wrap:anywhere}
+#targetCompleteOverlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at center,rgba(30,15,66,.97),rgba(2,4,15,.99) 72%);backdrop-filter:blur(12px)}
+#targetCompleteOverlay.show{display:flex;animation:fadeSlideUp .35s ease}
+.target-complete-box{width:min(560px,100%);text-align:center;padding:34px 18px;border:2px solid #a65cff;border-radius:22px;background:radial-gradient(circle at top,rgba(117,56,220,.34),rgba(4,8,25,.99) 68%);box-shadow:0 0 38px rgba(147,74,255,.62),0 0 70px rgba(0,190,255,.16),inset 0 0 28px rgba(0,190,255,.12)}
+.target-complete-box h1{font-family:Orbitron,sans-serif;color:#f0d7ff;font-size:clamp(24px,7vw,42px);text-shadow:0 0 18px #a65cff,0 0 28px #00cfff;margin:14px 0}
+.target-complete-box p{color:#d5fff0;font-size:17px}
+.target-complete-box button{margin-top:18px;padding:12px 28px;border:1px solid #a65cff;border-radius:10px;background:linear-gradient(90deg,#5422a0,#075c86);color:#fff;font-weight:800}
+
+</style>
+<style>
+.admin-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.admin-card{width:min(100%,480px);max-height:92vh;overflow:auto;background:#10131d;border:1px solid rgba(240,192,64,.45);border-radius:20px;padding:18px;color:#fff;box-shadow:0 20px 70px #000}
+.admin-head,.admin-toolbar,.admin-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-title{font-size:20px;font-weight:900;color:#f0c040;letter-spacing:1px}.admin-subtitle,.admin-help{font-size:12px;color:#aab0c0;margin:5px 0 14px}
+.admin-close{border:0;background:#292d3a;color:#fff;border-radius:9px;padding:9px 12px;font-size:18px}
+.admin-input{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;border:1px solid #42485b;border-radius:10px;background:#080b12;color:#fff;font-size:14px}
+.admin-primary,.admin-secondary{border:0;border-radius:10px;padding:12px 14px;font-weight:800;cursor:pointer}.admin-primary{width:100%;margin:8px 0;background:linear-gradient(90deg,#b88719,#f4d477);color:#17120a}.admin-secondary{background:#292f40;color:#f0c040;padding:8px 10px;font-size:11px}
+.admin-toolbar{font-size:11px;color:#77e6a1;margin:8px 0 18px}.admin-section-title{font-size:12px;font-weight:900;color:#f0c040;margin:18px 0 8px;letter-spacing:.7px}.admin-label{display:block;color:#aab0c0;font-size:11px;margin:8px 0 0}
+.admin-key-list{display:grid;gap:9px}.admin-key-row{background:#191e2b;border:1px solid #343b4d;border-radius:12px;padding:12px}.admin-key-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.admin-key-code{font-weight:900;overflow-wrap:anywhere;color:#fff}.admin-status{font-size:10px;font-weight:900;padding:5px 8px;border-radius:20px;background:#173d2b;color:#80efad}.admin-status.blocked{background:#482126;color:#ff9da4}.admin-key-meta{font-size:11px;color:#aab0c0;margin:7px 0}.admin-key-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-key-actions button{border:0;border-radius:8px;padding:8px 10px;background:#30384b;color:#fff;font-size:11px;font-weight:800}.admin-key-actions button.danger{background:#55252b}.admin-message{font-size:12px;min-height:18px;margin-top:10px;color:#f0c040;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+
+<div id="targetCompleteOverlay" role="dialog" aria-modal="true" aria-labelledby="targetCompleteTitle">
+  <div class="target-complete-box">
+    <div style="font-size:54px">🏆</div>
+    <h1 id="targetCompleteTitle">TARGET COMPLETE ✅✅</h1>
+    <p id="targetCompleteMessage">Your target has been reached!</p>
+    <button type="button" onclick="closeTargetComplete()">CONTINUE</button>
+  </div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<!-- LOGIN SCREEN -->
+<div id="login">
+  <div class="login-bg-glow"></div>
+  <div class="login-logo-wrap">
+    <div class="login-crown">🐉</div>
+    <div class="login-title" id="adminTapTitle" role="button" tabindex="0" aria-label="AJJU VIP-7">AJJU VIP-7</div>
+    <div class="login-sub">PRO</div>
+  </div>
+  <div class="login-card">
+    <div class="badge-row">
+      <div class="badge badge-gold">◈ AJJU VIP-7</div>
+      <div class="badge badge-red">⚡ PRO</div>
+      <div class="badge badge-gold">🔒 SECURE</div>
+    </div>
+    <div class="lc-divider">
+      <div class="lc-divider-line"></div>
+      <div class="lc-divider-text">ACCESS PROTOCOL</div>
+      <div class="lc-divider-line"></div>
+    </div>
+    <input type="text" id="passInput" class="key-input" placeholder="ENTER VIP ACCESS KEY">
+    <button class="activate-btn" onclick="checkAuth()">⚡ ACTIVATE PROTOCOL</button>
+    <div id="err" class="login-err"></div>
+    <a href="https://t.me/+dqw2Abdn7h4wYmRl" target="_blank" class="login-contact">📲 CONTACT FOR KEY</a>
+  </div>
+</div>
+
+<!-- ADMIN CONTROL PANEL -->
+<div id="adminPanel" class="admin-overlay" style="display:none">
+  <div class="admin-card">
+    <div class="admin-head"><div><div class="admin-title">AJJU VIP-7 ADMIN</div><div class="admin-subtitle">SECURE KEY MANAGEMENT</div></div><button class="admin-close" onclick="closeAdminPanel()">✕</button></div>
+    <div id="adminLoginBox">
+      <p class="admin-help">Admin email aur password se login karein.</p>
+      <input id="adminEmail" class="admin-input" type="email" autocomplete="username" placeholder="ADMIN EMAIL">
+      <input id="adminPassword" class="admin-input" type="password" autocomplete="current-password" placeholder="ADMIN PASSWORD">
+      <button class="admin-primary" onclick="adminLogin()">ADMIN LOGIN</button>
+    </div>
+    <div id="adminManageBox" style="display:none">
+      <div class="admin-toolbar"><span id="adminWelcome">ADMIN CONNECTED</span><button class="admin-secondary" onclick="adminLogout()">LOGOUT</button></div>
+      <div class="admin-section-title">CREATE NEW VIP KEY</div>
+      <input id="newVipKey" class="admin-input" type="text" placeholder="NEW KEY (e.g. AJJU-VIP-002)">
+      <label class="admin-label" for="newVipExpiry">Expiry (optional)</label>
+      <input id="newVipExpiry" class="admin-input" type="datetime-local">
+      <button class="admin-primary" onclick="createVipKey()">＋ CREATE KEY</button>
+      <div class="admin-section-title admin-list-title">ALL VIP KEYS <button class="admin-secondary" onclick="loadVipKeys()">↻ REFRESH</button></div>
+      <div id="adminKeyList" class="admin-key-list">Loading keys...</div>
+    </div>
+    <div id="adminMessage" class="admin-message"></div>
+  </div>
+</div>
+
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="h-left">
+      <div class="h-logo-icon">🐉</div>
+      <div>
+        <div class="h-title">AJJU VIP-7 </div>
+        <div class="h-sub">PRO</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="live-dot">
+        <div class="live-dot-pulse"></div>
+        <span class="live-text">LIVE</span>
+      </div>
+      <div class="menu-btn" onclick="toggleMenu()">
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DROPDOWN MENU -->
+  <div id="dropdown">
+    <div class="dd-header">
+      <div class="dd-title">VIP PANEL</div>
+      <div class="dd-sub">VIP ACCESS • VERSION 2.0</div>
+    </div>
+    <div class="dd-item" onclick="openTg();closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(0,136,204,0.15);">📲</div>
+      <div class="dd-item-text"><div class="dd-item-label">TELEGRAM CHANNEL</div><div class="dd-item-desc">JOIN COMMUNITY</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item" onclick="openTg();closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(240,192,64,0.1);">💎</div>
+      <div class="dd-item-text"><div class="dd-item-label">VIP GROUP</div><div class="dd-item-desc">EXCLUSIVE MEMBERS</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item" onclick="showToast('HELP CENTER COMING SOON');closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(0,200,80,0.1);">❓</div>
+      <div class="dd-item-text"><div class="dd-item-label">HELP CENTER</div><div class="dd-item-desc">GUIDES & TUTORIALS</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item" onclick="switchTab('settings');closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(240,192,64,0.1);">⚙️</div>
+      <div class="dd-item-text"><div class="dd-item-label">SETTINGS</div><div class="dd-item-desc">CUSTOMIZE APP</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item" onclick="switchTab('account');closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(224,48,48,0.1);">🔑</div>
+      <div class="dd-item-text"><div class="dd-item-label">LICENSE STATUS</div><div class="dd-item-desc">KEY INFORMATION</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item" onclick="showToast('VERSION 2.0 • BUILD 240601');closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(255,255,255,0.06);">ℹ️</div>
+      <div class="dd-item-text"><div class="dd-item-label">ABOUT APP</div><div class="dd-item-desc">VERSION INFO</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-item danger" onclick="doLogout();closeMenu()">
+      <div class="dd-item-icon" style="background:rgba(224,48,48,0.1);">🚪</div>
+      <div class="dd-item-text"><div class="dd-item-label">LOGOUT</div><div class="dd-item-desc">EXIT SECURE SESSION</div></div>
+      <div class="dd-item-arrow">›</div>
+    </div>
+    <div class="dd-version-bar">
+      <div class="dd-version-text">AJJU VIP-7</div>
+      <div class="dd-version-val">v2.0.0</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-area" id="contentArea">
+
+    <!-- DASHBOARD PANEL -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="period-row">
+        <div class="period-card">
+          <div class="pc-label">NEXT PERIOD</div>
+          <div class="pc-val" id="nextP">----</div>
+        </div>
+        <div class="period-card">
+          <div class="pc-label">COUNTDOWN</div>
+          <div class="pc-val green" id="timer">00:00</div>
+        </div>
+        <div class="period-card">
+          <div class="pc-label">ACCURACY</div>
+          <div class="pc-val" id="accuracyDisplay">--%</div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-label">PREDICTION ENGINE</div>
+        <div id="res" class="pred-result SCAN">SCAN</div>
+        <div class="num-row">
+          <div class="num-ball" id="n1">?</div>
+          <div class="num-ball n2" id="n2">?</div>
+        </div>
+        <div class="pred-confidence">
+          <div class="conf-label">PAST WIN RATE</div>
+          <div class="conf-bar"><div class="conf-fill" id="confFill" style="width:0%"></div></div>
+          <div class="conf-val" id="confVal">0%</div>
+        </div>
+      </div>
+
+      <div class="color-trend-card" id="analysisPanel">
+        <div class="color-trend-head">
+          <span class="color-trend-title">🧠 LIVE ANALYSIS HISTORY</span>
+          <span class="color-trend-period" id="analysisProgress">0 / 10 RESULTS</span>
+        </div>
+        <div class="color-streak" id="analysisStatus" style="margin:0 0 10px">Collecting results for analysis...</div>
+        <div id="analysisScores" class="color-counts" style="margin-bottom:10px">
+          <div class="color-count"><b style="color:#ff6868">BIG SCORE: --</b></div>
+          <div class="color-count"><b style="color:#35d98a">SMALL SCORE: --</b></div>
+        </div>
+        <div id="analysisHistory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+      </div>
+
+      <div class="color-trend-card">
+        <div class="color-trend-head">
+          <span class="color-trend-title">🎨 COLOR TREND</span>
+          <span class="color-trend-period">LIVE ANALYSIS · LAST 20</span>
+        </div>
+        <div class="color-pick" id="colorTrend">ANALYZING...</div>
+        <div class="color-streak" id="colourPrediction">NEXT COLOUR SIGNAL: WAITING</div>
+        <div class="color-counts">
+          <div class="color-count"><span class="color-dot red-dot"></span><b id="redCount">RED 0</b></div>
+          <div class="color-count"><span class="color-dot green-dot"></span><b id="greenCount">GREEN 0</b></div>
+          <div class="color-count"><span class="color-dot violet-dot"></span><b id="violetCount">VIOLET 0</b></div>
+        </div>
+        <div class="color-streak" id="colorStreak">Waiting for result history...</div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:12px">
+          <div class="color-trend-head"><span class="color-trend-title">📊 BIG / SMALL TREND</span><span class="color-trend-period">LAST 20 RESULTS</span></div>
+          <div class="color-counts"><div class="color-count"><b id="bigCount" style="color:#ff6868">BIG 0</b></div><div class="color-count"><b id="smallCount" style="color:#35d98a">SMALL 0</b></div></div>
+          <div class="color-streak" id="sizeTrend">Waiting for result history...</div>
+        </div>
+        <div class="color-note">Colour and Big/Small trends are calculated from past results only. They do not predict or guarantee the next outcome.</div>
+      </div>
+
+      <div class="budget-card" id="budgetPlanner">
+        <div class="budget-head"><span>💰 VIP PAYMENT / BUDGET PLAN</span><span>AJJU VIP-7</span></div>
+        <div class="budget-inputs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+          <label style="font-size:11px;color:#cbb7e8">DEPOSIT / START BALANCE ₹<input id="depositInput" type="number" min="1" value="500" style="display:block;width:100%;padding:9px;margin-top:4px;border-radius:8px;background:#090710;color:#fff;border:1px solid #7652a8"></label>
+          <label style="font-size:11px;color:#cbb7e8">YOUR TARGET ₹<input id="targetInput" type="number" min="1" value="2000" style="display:block;width:100%;padding:9px;margin-top:4px;border-radius:8px;background:#090710;color:#fff;border:1px solid #7652a8"></label>
+        </div>
+        <div class="budget-inputs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0">
+          <label style="font-size:11px;color:#cbb7e8">BIG/SMALL BET ₹<input id="sizeBetInput" type="number" min="0" value="20" style="display:block;width:100%;padding:9px;margin-top:4px;border-radius:8px;background:#090710;color:#fff;border:1px solid #7652a8"></label>
+          <label style="font-size:11px;color:#cbb7e8">NUMBER BET ₹<input id="numberBetInput" type="number" min="0" value="3" style="display:block;width:100%;padding:9px;margin-top:4px;border-radius:8px;background:#090710;color:#fff;border:1px solid #7652a8"></label>
+          <label style="font-size:11px;color:#cbb7e8">BIG/SMALL PAYOUT × (FIXED 2×)<input id="sizeMultiplierInput" type="number" min="2" max="2" step="1" value="2" readonly style="display:block;width:100%;padding:9px;margin-top:4px;border-radius:8px;background:#090710;color:#fff;border:1px solid #7652a8"></label>
+        </div>
+        <div class="budget-grid">
+          <div class="budget-cell"><div class="budget-value" id="startBalance">₹500</div><div class="budget-label">START BALANCE</div></div>
+          <div class="budget-cell"><div class="budget-value" id="sizeBetDisplay">₹20</div><div class="budget-label">BIG/SMALL BET</div></div>
+          <div class="budget-cell"><div class="budget-value" id="numberBetDisplay">₹3</div><div class="budget-label">NUMBER BET</div></div>
+        </div>
+        <div class="budget-grid" style="margin-top:8px">
+          <div class="budget-cell"><div class="budget-value" id="currentBalance">₹500</div><div class="budget-label">CURRENT BALANCE</div></div>
+          <div class="budget-cell"><div class="budget-value" id="netProfit">₹0</div><div class="budget-label">NET PROFIT / LOSS</div></div>
+          <div class="budget-cell"><div class="budget-value" id="lastPayout">₹0</div><div class="budget-label">TOTAL PAYOUT</div></div>
+        </div>
+        <div class="budget-grid" style="margin-top:8px">
+          <div class="budget-cell"><div class="budget-value" id="numberPayoutDisplay">₹0</div><div class="budget-label">NUMBER PAYOUT (9×)</div></div>
+          <div class="budget-cell"><div class="budget-value" id="sizePayoutDisplay">₹0</div><div class="budget-label">BIG/SMALL PAYOUT</div></div>
+          <div class="budget-cell"><div class="budget-value" id="roundPLDisplay">₹0</div><div class="budget-label">LAST ROUND P/L</div></div>
+        </div>
+        <div class="budget-note">VIP PAYMENT: Number match par sirf Number Bet × 9 gross payout. Big/Small WIN par Big/Small Bet × 2 gross payout. Dono ka stake minus karke net profit/loss alag calculate hota hai. Number WIN par Number Bet base amount par reset. Big/Small WIN par Big/Small aur Number dono bets base amount par reset. LOSS par jis category ka loss ho uski bet 2× hoti hai; agar dono LOSS hon to dono 2×. Dono categories ka payout aur profit/loss alag calculate hota hai.</div>
+        <div class="budget-actions"><button type="button" onclick="applyBudgetSettings()">APPLY SETTINGS</button><button type="button" onclick="resetBudgetPlan()">RESET</button></div>
+        <div class="budget-status" id="budgetStatus" aria-live="polite">Start ₹500 · Next bet plan ₹12 · Target ₹2,000</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num gold" id="totalSessions">0</div>
+          <div class="stat-lbl">TOTAL</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num green" id="totalWins">0</div>
+          <div class="stat-lbl">WINS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num red" id="totalLoss">0</div>
+          <div class="stat-lbl">LOSS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num gold" id="totalJackpot">0</div>
+          <div class="stat-lbl">JACKPOT</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">◈ SESSION LOG</div>
+        <div class="section-badge" id="sessionCount">0 RECORDS</div>
+      </div>
+      <div class="session-box">
+        <table>
+          <thead>
+            <tr>
+              <th>PERIOD</th>
+              <th>NUM</th>
+              <th>SIZE</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="session-h">
+            <tr class="shimmer-row"><td colspan="4" style="height:44px;"></td></tr>
+            <tr class="shimmer-row"><td colspan="4" style="height:44px;"></td></tr>
+            <tr class="shimmer-row"><td colspan="4" style="height:44px;"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TELEGRAM PANEL -->
+    <div class="panel" id="panel-telegram">
+      <div class="tg-card">
+        <div class="tg-head">
+          <div class="tg-icon">📲</div>
+          <div class="tg-info">
+            <div class="tg-name">AJJU VIP-7</div>
+            <div class="tg-handle">@VIPBRO077</div>
+            <div class="tg-members">
+              <div class="tg-members-dot"></div>
+              <div class="tg-members-text">12,847 MEMBERS ONLINE</div>
+            </div>
+          </div>
+        </div>
+        <button class="tg-join-btn" onclick="window.open(''https://t.me/+dqw2Abdn7h4wYmRl'_blank')">
+          📲 JOIN VIP CHANNEL
+        </button>
+      </div>
+
+      <div class="tg-card" style="margin-bottom:12px;">
+        <div class="tg-head">
+          <div class="tg-icon" style="background:linear-gradient(135deg,#6a0dad,#9b30ff);">💎</div>
+          <div class="tg-info">
+            <div class="tg-name">VIP MEMBERS GROUP</div>
+            <div class="tg-handle">EXCLUSIVE ACCESS</div>
+            <div class="tg-members">
+              <div class="tg-members-dot"></div>
+              <div class="tg-members-text">4,201 VIP MEMBERS</div>
+            </div>
+          </div>
+        </div>
+        <button class="tg-join-btn" style="background:linear-gradient(135deg,#4a008d,#7b10df);" onclick="window.open('https://t.me/+dqw2Abdn7h4wYmRl','_blank')">
+          💎 JOIN VIP GROUP
+        </button>
+      </div>
+
+      <div class="announce-card">
+        <div class="ann-header">
+          <div class="ann-dot"></div>
+          <div class="ann-title">LIVE ANNOUNCEMENTS</div>
+        </div>
+        <div class="ann-item">
+          <div class="ann-text">🔥 AJJU VIP-7 · ADAPTIVE LIVE TREND ANALYSIS</div>
+          <div class="ann-time">⏱ 2 HOURS AGO</div>
+        </div>
+        <div class="ann-item">
+          <div class="ann-text">💎 VIP MEMBERS GET EARLY ACCESS TO NEXT ROUND PREDICTIONS</div>
+          <div class="ann-time">⏱ 5 HOURS AGO</div>
+        </div>
+        <div class="ann-item">
+          <div class="ann-text">⚡ SERVER MAINTENANCE COMPLETED -- UPTIME 99.9% GUARANTEED</div>
+          <div class="ann-time">⏱ 1 DAY AGO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT PANEL -->
+    <div class="panel" id="panel-account">
+      <div class="profile-card">
+        <div class="profile-avatar">🐉</div>
+        <div class="profile-name">AJJU VIP-7</div>
+        <div class="profile-role">VIP MEMBER • UNLIMITED ACCESS</div>
+        <div class="profile-stats">
+          <div class="ps-item">
+            <div class="ps-val" id="profileTotal">0</div>
+            <div class="ps-label">TOTAL</div>
+          </div>
+          <div class="ps-divider"></div>
+          <div class="ps-item">
+            <div class="ps-val" id="profileWins">0</div>
+            <div class="ps-label">WINS</div>
+          </div>
+          <div class="ps-divider"></div>
+          <div class="ps-item">
+            <div class="ps-val" id="profileAccuracy">0%</div>
+            <div class="ps-label">ACCURACY</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-bottom:8px;">
+        <div class="section-title">🔑 LICENSE STATUS</div>
+      </div>
+      <div class="key-status-card">
+        <div class="ks-row">
+          <div class="ks-label">LICENSE KEY</div>
+          <div class="ks-val gold">152008</div>
+        </div>
+        <div class="ks-row">
+          <div class="ks-label">STATUS</div>
+          <div class="ks-val active">● ACTIVE</div>
+        </div>
+        <div class="ks-row">
+          <div class="ks-label">PLAN TYPE</div>
+          <div class="ks-val gold">VIP UNLIMITED</div>
+        </div>
+        <div class="ks-row">
+          <div class="ks-label">VALID UNTIL</div>
+          <div class="ks-val">LIFETIME</div>
+        </div>
+        <div class="ks-row">
+          <div class="ks-label">SERVER</div>
+          <div class="ks-val active">● ONLINE</div>
+        </div>
+        <div class="ks-row">
+          <div class="ks-label">VERSION</div>
+          <div class="ks-val gold">v2.0.0</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 LOGOUT FROM SESSION</button>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="panel" id="panel-settings">
+      <div class="settings-section">
+        <div class="settings-section-title">🔊 AUDIO SETTINGS</div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(240,192,64,0.1);">🔊</div>
+            <div><div class="si-text">SOUND EFFECTS</div><div class="si-desc">WIN / LOSS SOUNDS</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)" id="toggle-sound"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(0,200,80,0.1);">🔔</div>
+            <div><div class="si-text">NOTIFICATIONS</div><div class="si-desc">RESULT ALERTS</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">🎨 DISPLAY SETTINGS</div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(240,192,64,0.1);">🌙</div>
+            <div><div class="si-text">DARK MODE</div><div class="si-desc">ALWAYS ENABLED</div></div>
+          </div>
+          <div class="toggle on" style="opacity:0.5;"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(0,136,204,0.1);">✨</div>
+            <div><div class="si-text">GLOW EFFECTS</div><div class="si-desc">VISUAL ENHANCEMENT</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(224,48,48,0.1);">⚡</div>
+            <div><div class="si-text">ANIMATIONS</div><div class="si-desc">SMOOTH TRANSITIONS</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">⚙️ PERFORMANCE</div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(240,192,64,0.1);">⚡</div>
+            <div><div class="si-text">AUTO REFRESH</div><div class="si-desc">LIVE DATA SYNC</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+          <div class="si-left">
+            <div class="si-icon" style="background:rgba(0,200,80,0.1);">📊</div>
+            <div><div class="si-text">SAVE HISTORY</div><div class="si-desc">LOCAL STORAGE</div></div>
+          </div>
+          <div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="showToast('⚡ SETTINGS SAVED SUCCESSFULLY')">💾 SAVE SETTINGS</button>
+    </div>
+
+    <!-- HISTORY PANEL -->
+    <div class="panel" id="panel-history">
+      <div class="history-search">
+        <input type="text" class="h-search-input" placeholder="🔍 SEARCH PERIOD..." id="histSearchInput" oninput="filterHistory()">
+        <button class="filter-btn" onclick="showToast('FILTER APPLIED')">⚡</button>
+      </div>
+      <div class="history-filters">
+        <button class="hf-btn active" onclick="filterHistoryBy('all',this)">ALL</button>
+        <button class="hf-btn" onclick="filterHistoryBy('win',this)">WINS</button>
+        <button class="hf-btn" onclick="filterHistoryBy('loss',this)">LOSS</button>
+        <button class="hf-btn" onclick="filterHistoryBy('jackpot',this)">JACKPOT</button>
+      </div>
+      <div id="historyList">
+        <div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:12px;letter-spacing:3px;">NO HISTORY YET</div>
+      </div>
+    </div>
+
+  </div><!-- end content-area -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">HOME</div>
+    </div>
+    <div class="nav-item" id="nav-telegram" onclick="switchTab('telegram')">
+      <div class="nav-icon">📲</div>
+      <div class="nav-label">CHANNEL</div>
+      <div class="nav-badge">3</div>
+    </div>
+    <div class="nav-item" id="nav-history" onclick="switchTab('history')">
+      <div class="nav-icon">📊</div>
+      <div class="nav-label">HISTORY</div>
+    </div>
+    <div class="nav-item" id="nav-account" onclick="switchTab('account')">
+      <div class="nav-icon">👤</div>
+      <div class="nav-label">ACCOUNT</div>
+    </div>
+    <div class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+      <div class="nav-icon">⚙️</div>
+      <div class="nav-label">SETTINGS</div>
+    </div>
+  </div>
+
+</div><!-- end app -->
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="showToast('⚡ REFRESHING DATA...')">🔄</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// === PARTICLES ===
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++)pts.push({x:Math.random()*1000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,a:Math.random()});
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=.005;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      const alpha=(Math.sin(p.a)+1)/2*.4;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(240,192,64,${alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// === AUTH ===
+function checkAuth(){
+  const key=document.getElementById('passInput').value.trim();
+  const err=document.getElementById('err');
+  if(key==="152008"){
+    err.style.color='#00c850';
+    err.innerText='⚡ PROTOCOL ACTIVATED...';
+    setTimeout(()=>{
+      document.getElementById('login').style.display='none';
+      const app=document.getElementById('app');
+      app.style.display='flex';
+      document.getElementById('fab').style.display='flex';
+      startEngine();
+    },900);
+  } else {
+    err.style.color='#ff4444';
+    err.innerText='✕ ACCESS DENIED! INVALID KEY';
+    document.getElementById('passInput').style.borderColor='#ff4444';
+    setTimeout(()=>{document.getElementById('passInput').style.borderColor='';},1500);
+  }
+}
+document.getElementById('passInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkAuth();});
+
+// === MENU ===
+let menuOpen=false;
+function toggleMenu(){menuOpen=!menuOpen;document.getElementById('dropdown').style.display=menuOpen?'block':'none';}
+function closeMenu(){menuOpen=false;document.getElementById('dropdown').style.display='none';}
+document.addEventListener('click',e=>{if(menuOpen&&!e.target.closest('#dropdown')&&!e.target.closest('.menu-btn'))closeMenu();});
+
+// === TABS ===
+const tabs=['dashboard','telegram','history','account','settings'];
+function switchTab(tab){
+  tabs.forEach(t=>{
+    document.getElementById('panel-'+t).classList.toggle('active',t===tab);
+    document.getElementById('nav-'+t)?.classList.toggle('active',t===tab);
+  });
+  document.getElementById('contentArea').scrollTop=0;
+  if(tab==='history')renderHistory();
+  if(tab==='account')updateProfileStats();
+}
+function openTg(){switchTab('telegram');}
+
+// === TOAST ===
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.innerText=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// === LOGOUT ===
+function doLogout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('fab').style.display='none';
+  document.getElementById('login').style.display='flex';
+  document.getElementById('passInput').value='';
+  document.getElementById('err').innerText='';
+  sessionData=[];lastProcessed='';currentActive=null;
+  clearStats();
+}
+
+// === TOGGLE ===
+function toggleSwitch(el){el.classList.toggle('on');}
+
+// === ENGINE ===
+let sessionData=[];
+let historyData=[];
+let lastProcessed='';
+let currentActive=null;
+let wins=0,losses=0,jackpots=0;
+
+function clearStats(){wins=0;losses=0;jackpots=0;updateStatsUI();}
+function updateStatsUI(){
+  const total=wins+losses+jackpots;
+  document.getElementById('totalSessions').innerText=total;
+  document.getElementById('totalWins').innerText=wins;
+  document.getElementById('totalLoss').innerText=losses;
+  document.getElementById('totalJackpot').innerText=jackpots;
+  const acc=total>0?Math.round((wins+jackpots)/total*100):0;
+  document.getElementById('accuracyDisplay').innerText=acc+'%';
+  document.getElementById('accuracyDisplay').style.color=acc>=60?'#00c850':acc>=40?'var(--gold)':'var(--red2)';
+  const conf=total>0?Math.round((wins+jackpots)/total*100):0;
+  document.getElementById('confFill').style.width=conf+'%';
+  document.getElementById('confVal').innerText=conf+'%';
+}
+
+function getDrawColor(n){
+  if(n===0) return {main:'RED',violet:true};
+  if(n===5) return {main:'GREEN',violet:true};
+  return {main:(n%2===0?'RED':'GREEN'),violet:false};
+}
+
+function updateColorTrend(draws){
+  const nums=draws.slice(0,20).map(x=>Number(x.number)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+  if(!nums.length){document.getElementById('colorTrend').innerText='WAITING FOR RESULTS';return;}
+  let red=0,green=0,violet=0,big=0,small=0;
+  nums.forEach(n=>{const c=getDrawColor(n);if(c.main==='RED')red++;else green++;if(c.violet)violet++;if(n>=5)big++;else small++;});
+  const weighted=nums.reduce((a,n,i)=>{const c=getDrawColor(n).main;const w=i<10?2:1;a[c]+=w;return a;},{RED:0,GREEN:0});
+  const sizeWeighted=nums.reduce((a,n,i)=>{a[n>=5?'BIG':'SMALL']+=(i<10?2:1);return a;},{BIG:0,SMALL:0});
+  document.getElementById('bigCount').innerText='BIG '+big;
+  document.getElementById('smallCount').innerText='SMALL '+small;
+  const sizeLead=sizeWeighted.BIG===sizeWeighted.SMALL?'NO CLEAR LEAD':(sizeWeighted.BIG>sizeWeighted.SMALL?'BIG TREND':'SMALL TREND');
+  document.getElementById('sizeTrend').innerText=sizeLead+' · Weighted: BIG '+sizeWeighted.BIG+' / SMALL '+sizeWeighted.SMALL;
+  const trend=weighted.RED===weighted.GREEN?'NEUTRAL':(weighted.RED>weighted.GREEN?'RED':'GREEN');
+  const el=document.getElementById('colorTrend');
+  el.className='color-pick '+trend;
+  el.innerText=trend==='NEUTRAL'?'NO CLEAR TREND':trend+' TREND';
+  document.getElementById('redCount').innerText='RED '+red;
+  document.getElementById('greenCount').innerText='GREEN '+green;
+  document.getElementById('violetCount').innerText='VIOLET '+violet;
+  const first=getDrawColor(nums[0]).main;
+  let streak=0;for(const n of nums){if(getDrawColor(n).main!==first)break;streak++;}
+  document.getElementById('colorStreak').innerText='Latest: '+first+' · Current streak: '+streak+' · Weighted trend: '+weighted.RED+' / '+weighted.GREEN;
+  const validDraws=draws.slice(0,10).filter(x=>Number.isInteger(Number(x.number))&&Number(x.number)>=0&&Number(x.number)<=9);
+  const progress=document.getElementById('analysisProgress');
+  const status=document.getElementById('analysisStatus');
+  if(progress)progress.innerText=validDraws.length+' / 10 RESULTS';
+  if(status)status.innerText=validDraws.length<10?'ANALYZING · NEED '+(10-validDraws.length)+' MORE RESULT(S)':'10 RESULTS LOADED · LIVE TREND ANALYSIS ACTIVE';
+  const bigScore=sizeWeighted.BIG, smallScore=sizeWeighted.SMALL;
+  const scores=document.getElementById('analysisScores');
+  if(scores)scores.innerHTML='<div class="color-count"><b style="color:#ff6868">BIG SCORE: '+bigScore.toFixed(1)+'</b></div><div class="color-count"><b style="color:#35d98a">SMALL SCORE: '+smallScore.toFixed(1)+'</b></div>';
+  const historyBox=document.getElementById('analysisHistory');
+  if(historyBox)historyBox.innerHTML=validDraws.map((x,i)=>{const n=Number(x.number),side=n>=5?'BIG':'SMALL',col=getDrawColor(n).main;return '<div style="padding:8px 4px;text-align:center;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.025)"><div style="font-size:9px;color:var(--muted)">'+String(x.issueNumber||'').slice(-4)+'</div><b style="font-size:17px;color:#fff">'+n+'</b><div style="font-size:9px;color:'+(side==='BIG'?'#ff6868':'#35d98a')+'">'+side+'</div><div style="font-size:8px;color:'+(col==='RED'?'#ff6868':'#35d98a')+'">'+col+'</div></div>';}).join('');
+}
+
+function startEngine(){
+  setInterval(()=>{
+    const s=new Date().getSeconds();
+    const left=60-s;
+    document.getElementById('timer').innerText='00:'+left.toString().padStart(2,'0');
+  },1000);
+  enginePro();
+  setInterval(enginePro,2000);
+}
+
+async function enginePro(){
+  try{
+    const r=await fetch(`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?t=${Date.now()}`);
+    const data=await r.json();
+    const list=data.data.list;
+    const latest=list[0];
+    updateColorTrend(list);
+    const issue=latest.issueNumber;
+
+    if(lastProcessed!=='' && lastProcessed!==issue){
+  if(currentActive && currentActive.period===issue){
+    const n=parseInt(latest.number);
+    const sz=n>=5?'BIG':'SMALL';
+    let statusType,statusHTML;
+    const numberWon=(n===currentActive.n1 || n===currentActive.n2);
+    const sizeWon=(currentActive.size!=='NO CLEAR' && sz===currentActive.size);
+    const actualColor=getDrawColor(n).main;
+    const colorWon=(currentActive.color!=='NO CLEAR' && actualColor===currentActive.color);
+    // Show and count the two markets independently. A number win must not hide a
+    // Big/Small loss (or vice versa).
+    if(numberWon){jackpots++;}
+    if(numberWon || sizeWon){statusType=numberWon?'jackpot':'win';wins++;}
+    else{statusType='loss';losses++;}
+    statusHTML=(numberWon?'<span class="tag-jackpot">NUMBER WIN / JACKPOT ❤️‍🔥</span>':'<span class="tag-loss">NUMBER LOSS</span>')+
+      ' '+(currentActive.size==='NO CLEAR'?'<span class="tag-loss">BIG/SMALL SKIP</span>':(sizeWon?'<span class="tag-win">BIG/SMALL WIN 🏆</span>':'<span class="tag-loss">BIG/SMALL LOSS 💔</span>'))+
+      ' '+(colorWon?'<span class="tag-win">COLOUR WIN 🎨</span>':'<span class="tag-loss">COLOUR LOSS 🎨</span>');
+
+    updatePaymentTarget(numberWon, sizeWon);
+
+    const record={
+      p:issue.slice(-4),
+      num:n,
+      s:sz,
+      color:actualColor,
+      colorResult:colorWon?'WIN':'LOSS',
+      res:statusHTML,
+      type:statusType,
+      full:issue
+    };
+
+    sessionData.unshift(record);
+    historyData.unshift(record);
+
+    if(sessionData.length>50) sessionData.pop();
+
+    updateTable();
+    updateStatsUI();
+  }
+}
+
+    const nextP=(BigInt(issue)+1n).toString();
+    if(!currentActive||currentActive.period!==nextP){
+      // AJJU-style adaptive analysis: compare short-term momentum with the
+      // longer baseline, account for streaks, and allow a genuine NO CLEAR signal.
+      const history=list.slice(0,30).map(x=>parseInt(x.number,10)).filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+      if(history.length<10){document.getElementById('res').innerText='WAIT';document.getElementById('res').className='pred-result SCAN';document.getElementById('n1').innerText='?';document.getElementById('n2').innerText='?';document.getElementById('nextP').innerText=nextP.slice(-4);const st=document.getElementById('analysisStatus');if(st)st.innerText='WAIT · '+history.length+'/10 RESULTS RECEIVED · ANALYSIS IN PROGRESS';lastProcessed=issue;return;}
+      const analysisStatus=document.getElementById('analysisStatus');if(analysisStatus)analysisStatus.innerText='10+ RESULTS READY · BIG/SMALL + NUMBER + COLOUR ANALYSIS RUNNING';
+      const score={BIG:0,SMALL:0,RED:0,GREEN:0};
+      const numberScore=Array(10).fill(0);
+      history.forEach((v,i)=>{
+        const shortWeight=i<8?1.65:0.72;
+        const decay=Math.max(0.48,1-(i*0.018));
+        const w=shortWeight*decay;
+        score[v>=5?'BIG':'SMALL']+=w;
+        score[getDrawColor(v).main]+=w;
+        numberScore[v]+=w;
+      });
+      // A long same-side streak reduces confidence rather than blindly chasing it.
+      const latestSide=history[0]>=5?'BIG':'SMALL';
+      let streak=0;for(const v of history){if((v>=5?'BIG':'SMALL')!==latestSide)break;streak++;}
+      if(streak>=3) score[latestSide]-=Math.min(1.8,(streak-2)*0.42);
+      const sizeTotal=score.BIG+score.SMALL;
+      const sizeGap=Math.abs(score.BIG-score.SMALL);
+      const sizeConfidence=sizeTotal?sizeGap/sizeTotal:0;
+      const trend=score.BIG===score.SMALL?latestSide:(score.BIG>score.SMALL?'BIG':'SMALL');
+      // Rank all digits using recency plus a small smoothing factor; avoid a fixed pair.
+      const ranked=[0,1,2,3,4,5,6,7,8,9].sort((a,b)=>numberScore[b]-numberScore[a]);
+      const n1=ranked[0], n2=ranked.find(v=>v!==n1) ?? ranked[1];
+      const colorTotal=score.RED+score.GREEN;
+      const colorGap=Math.abs(score.RED-score.GREEN);
+      const latestColor=getDrawColor(history[0]).main;
+      const colorPick=score.RED===score.GREEN?latestColor:(score.RED>score.GREEN?'RED':'GREEN');
+      currentActive={period:nextP,size:trend,n1,n2,color:colorPick};
+      const resEl=document.getElementById('res');
+      resEl.innerText=trend;
+      resEl.className='pred-result '+trend;
+      document.getElementById('n1').innerText=n1;
+      document.getElementById('n2').innerText=n2;
+      const cp=document.getElementById('colourPrediction');if(cp)cp.innerText='NEXT COLOUR SIGNAL: '+currentActive.color;
+      document.getElementById('nextP').innerText=nextP.slice(-4);
+      updateStatsUI();
+    }
+    lastProcessed=issue;
+  } catch(e){
+    document.getElementById('nextP').innerText='----';
+  }
+}
+
+function updateTable(){
+  document.getElementById('sessionCount').innerText=sessionData.length+' RECORDS';
+  let h='';
+  sessionData.slice(0,20).forEach(i=>{
+    const szColor=i.s==='BIG'?'var(--red2)':'#00c850';
+    h+=`<tr><td style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold)">${i.p}</td><td style="font-family:'Orbitron',sans-serif">${i.num}</td><td style="color:${szColor}">${i.s}</td><td>${i.res}</td></tr>`;
+  });
+  document.getElementById('session-h').innerHTML=h||'<tr><td colspan="4" style="color:var(--muted);font-size:11px;letter-spacing:2px;padding:20px">WAITING FOR DATA...</td></tr>';
+}
+
+// === HISTORY ===
+let histFilter='all';
+function filterHistoryBy(type,btn){
+  histFilter=type;
+  document.querySelectorAll('.hf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+function filterHistory(){renderHistory();}
+function renderHistory(){
+  const search=document.getElementById('histSearchInput')?.value.toLowerCase()||'';
+  let filtered=historyData.filter(r=>{
+    const matchFilter=histFilter==='all'||r.type===histFilter;
+    const matchSearch=!search||r.p.includes(search)||r.full.includes(search);
+    return matchFilter&&matchSearch;
+  });
+  const list=document.getElementById('historyList');
+  if(!filtered.length){list.innerHTML='<div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:12px;letter-spacing:3px;">NO RECORDS FOUND</div>';return;}
+  list.innerHTML=filtered.map(r=>`
+    <div class="timeline-item">
+      <div class="tl-dot-col">
+        <div class="tl-dot ${r.type}"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <div class="tl-period">#${r.full||r.p}</div>
+          <div class="tl-status">${r.res}</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-detail">NUM: ${r.num} &nbsp;|&nbsp; SIZE: ${r.s} &nbsp;|&nbsp; COLOUR: ${r.color||'—'} ${r.colorResult||''}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+
+// VIP payment ledger: NUMBER and BIG/SMALL bets are settled separately.
+let budgetStart=500, budgetTarget=2000, budgetCurrentBalance=500, budgetNet=0, budgetLastPayout=0;
+let numberBetAmount=3, baseNumberBetAmount=3, sizeBetAmount=20, baseSizeBetAmount=20, sizePayoutMultiplier=2;
+let lastNumberPayout=0, lastSizePayout=0, lastRoundPL=0;
+let targetCompleteShown=false;
+function closeTargetComplete(){const el=document.getElementById("targetCompleteOverlay");if(el)el.classList.remove("show");}
+function showTargetComplete(){const el=document.getElementById("targetCompleteOverlay");const msg=document.getElementById("targetCompleteMessage");if(msg)msg.textContent=`Target ${money(budgetTarget)} reached! Current balance: ${money(budgetCurrentBalance)} · Net profit: ${money(budgetNet)}.`;if(el)el.classList.add("show");}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function renderBudgetPlan(){
+ const vals={startBalance:budgetStart,sizeBetDisplay:sizeBetAmount,numberBetDisplay:numberBetAmount,currentBalance:budgetCurrentBalance,netProfit:budgetNet,lastPayout:budgetLastPayout,numberPayoutDisplay:lastNumberPayout,sizePayoutDisplay:lastSizePayout,roundPLDisplay:lastRoundPL};
+ Object.entries(vals).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=money(v);});
+ const status=document.getElementById('budgetStatus');
+ if(status)status.textContent=`VIP Balance: ${money(budgetCurrentBalance)} · Net ${budgetNet>=0?'Profit':'Loss'}: ${money(Math.abs(budgetNet))} · Number payout: ${money(lastNumberPayout)} · Big/Small payout: ${money(lastSizePayout)} · Target: ${money(budgetTarget)} · ${budgetCurrentBalance>=budgetTarget?'TARGET COMPLETE':budgetCurrentBalance<=0?'BALANCE FINISHED':'IN PROGRESS'}`;
+}
+function applyBudgetSettings(){
+ const d=Number(document.getElementById('depositInput')?.value),t=Number(document.getElementById('targetInput')?.value);
+ const nb=Number(document.getElementById('numberBetInput')?.value),sb=Number(document.getElementById('sizeBetInput')?.value),sm=Number(document.getElementById('sizeMultiplierInput')?.value);
+ if(![d,t,nb,sb,sm].every(Number.isFinite)||d<1||t<1||nb<0||sb<0||sm<1){alert('Deposit/target sahi bharein; bet 0 ya usse zyada aur multiplier 1 ya usse zyada ho.');return;}
+ if(nb+sb>d){alert('Dono bets ka total deposit se zyada nahi ho sakta.');return;}
+ budgetStart=d;budgetTarget=t;budgetCurrentBalance=d;budgetNet=0;budgetLastPayout=0;targetCompleteShown=false;closeTargetComplete();lastNumberPayout=0;lastSizePayout=0;lastRoundPL=0;numberBetAmount=nb;baseNumberBetAmount=nb;sizeBetAmount=sb;baseSizeBetAmount=sb;sizePayoutMultiplier=2;const multInput=document.getElementById('sizeMultiplierInput');if(multInput)multInput.value='2';renderBudgetPlan();
+}
+function updatePaymentTarget(numberWon, sizeWon){
+ // Use the exact WIN/LOSS flags already calculated for the visible result row.
+ // A Big/Small WIN resets BOTH next bets, even if Number was LOSS.
+ numberWon=Boolean(numberWon);
+ sizeWon=Boolean(sizeWon);
+ const numberStake=numberBetAmount;
+ const sizeStake=sizeBetAmount;
+ const totalStake=numberStake+sizeStake;
+ if(totalStake>budgetCurrentBalance){
+   lastNumberPayout=0;lastSizePayout=0;budgetLastPayout=0;lastRoundPL=0;
+   renderBudgetPlan();
+   const st=document.getElementById('budgetStatus');
+   if(st)st.textContent='VIP: Insufficient balance. Is round ka settlement nahi hua; bet amount kam karein.';
+   return;
+ }
+ // Gross returns: number exact-match = 9x number stake only;
+ // Big/Small match = 2x Big/Small stake only.
+ lastNumberPayout=numberWon?numberStake*9:0;
+ lastSizePayout=sizeWon?sizeStake*2:0;
+ budgetLastPayout=lastNumberPayout+lastSizePayout;
+ const numberPL=lastNumberPayout-numberStake;
+ const sizePL=lastSizePayout-sizeStake;
+ lastRoundPL=numberPL+sizePL;
+ budgetCurrentBalance=budgetCurrentBalance+lastRoundPL;
+ budgetNet=budgetCurrentBalance-budgetStart;
+ // Number WIN resets number bet. Big/Small WIN resets BOTH bets.
+ // Otherwise, each losing category doubles independently.
+ numberBetAmount=(numberWon||sizeWon)?baseNumberBetAmount:numberStake*2;
+ sizeBetAmount=sizeWon?baseSizeBetAmount:sizeStake*2;
+ const available=Math.max(0,budgetCurrentBalance);
+ if(numberBetAmount+sizeBetAmount>available){
+   // Keep the true next amounts visible, but mark the plan unaffordable rather
+   // than silently changing the user's doubling rule.
+   const st=document.getElementById('budgetStatus');
+   renderBudgetPlan();
+   if(st)st.textContent+=' · NEXT BETS EXCEED BALANCE: reduce bets or stop.';
+ } else {
+   renderBudgetPlan();
+ }
+ if(budgetCurrentBalance>=budgetTarget&&!targetCompleteShown){targetCompleteShown=true;showTargetComplete();}
+ const st=document.getElementById('budgetStatus');
+ if(st)st.textContent+=` · This result: Number ${numberWon?'WIN':'LOSS'} (${numberPL>=0?'+':'−'}${money(Math.abs(numberPL))}) · Big/Small ${sizeWon?'WIN':'LOSS'} (${sizePL>=0?'+':'−'}${money(Math.abs(sizePL))})`;
+}
+function resetBudgetPlan(){
+ const d=Number(document.getElementById('depositInput')?.value)||500,t=Number(document.getElementById('targetInput')?.value)||2000;
+ budgetStart=d;budgetTarget=t;budgetCurrentBalance=d;budgetNet=0;budgetLastPayout=0;targetCompleteShown=false;closeTargetComplete();lastNumberPayout=0;lastSizePayout=0;lastRoundPL=0;
+ numberBetAmount=Number(document.getElementById('numberBetInput')?.value)||3;baseNumberBetAmount=numberBetAmount;sizeBetAmount=Number(document.getElementById('sizeBetInput')?.value)||20;baseSizeBetAmount=sizeBetAmount;sizePayoutMultiplier=2;const multInput=document.getElementById('sizeMultiplierInput');if(multInput)multInput.value='2';renderBudgetPlan();
+}
+renderBudgetPlan();
+
+function updateProfileStats(){
+  const total=wins+losses+jackpots;
+  document.getElementById('profileTotal').innerText=total;
+  document.getElementById('profileWins').innerText=wins+jackpots;
+  const acc=total>0?Math.round((wins+jackpots)/total*100):0;
+  document.getElementById('profileAccuracy').innerText=acc+'%';
+}
+</script>
+</body>
+<!-- PREMIUM SPLASH SCREEN -->
+<div id="splash-screen">
+    <div class="splash-box">
+
+        <div class="logo">⚡</div>
+
+        <h1>AJJU VIP-7 🔱</h1>
+
+        <p>
+            Join our Telegram Channel for latest updates,
+            premium tools & announcements.
+        </p>
+
+        <a href="https://t.me/+dqw2Abdn7h4wYmRl"
+           target="_blank"
+           class="join-btn"
+           onclick="closeSplash()">
+            🚀 JOIN TELEGRAM
+        </a>
+
+        <button class="skip-btn" onclick="closeSplash()">
+            Skip →
+        </button>
+
+    </div>
+</div>
+
+<style>
+#splash-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#050505,#111,#050505);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+transition:.5s;
+}
+
+.splash-box{
+width:90%;
+max-width:360px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(57,255,20,.3);
+text-align:center;
+box-shadow:0 0 30px rgba(57,255,20,.2);
+animation:pop .8s;
+}
+
+@keyframes pop{
+from{
+transform:scale(.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.logo{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:45px;
+color:#39ff14;
+border:2px solid #39ff14;
+box-shadow:0 0 25px #39ff14;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+box-shadow:0 0 45px #39ff14;
+transform:scale(1.08);
+}
+}
+
+h1{
+color:#39ff14;
+margin:20px 0 10px;
+letter-spacing:3px;
+font-size:28px;
+font-family:sans-serif;
+}
+
+p{
+color:#ccc;
+font-size:14px;
+line-height:22px;
+margin-bottom:25px;
+font-family:sans-serif;
+}
+
+.join-btn{
+display:block;
+padding:15px;
+border-radius:50px;
+background:#39ff14;
+color:#000;
+font-weight:bold;
+text-decoration:none;
+font-family:sans-serif;
+transition:.3s;
+}
+
+.join-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #39ff14;
+}
+
+.skip-btn{
+margin-top:15px;
+width:100%;
+padding:13px;
+border:none;
+border-radius:50px;
+background:#222;
+color:#fff;
+font-size:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.skip-btn:hover{
+background:#333;
+}
+
+.fade-out{
+opacity:0;
+pointer-events:none;
+}
+</style>
+
+<script>
+function closeSplash(){
+document.getElementById("splash-screen").classList.add("fade-out");
+
+setTimeout(()=>{
+document.getElementById("splash-screen").style.display="none";
+},500);
+}
+
+// Auto Hide after 10 seconds
+setTimeout(closeSplash,10000);
+</script>
+
+<script>
+// === SUPABASE CONFIG ===
+// Publishable key is intended for browser use. Never place a secret/service_role key here.
+const SUPABASE_URL = 'https://bypybvcvydowiwdofqon.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_PsHcPgF-gEzfKwjDCYWpPQ_JBC3vWQ9';
+
+
+let ajjuAdminTapCount=0, ajjuAdminTapTimer=null;
+function ajjuAdminTitleTap(){
+  ajjuAdminTapCount++;
+  if(ajjuAdminTapTimer) clearTimeout(ajjuAdminTapTimer);
+  ajjuAdminTapTimer=setTimeout(()=>{ajjuAdminTapCount=0;},2200);
+  if(ajjuAdminTapCount>=7){ajjuAdminTapCount=0;clearTimeout(ajjuAdminTapTimer);openAdminPanel();}
+}
+const ajjuAdminTitle=document.getElementById('adminTapTitle');
+if(ajjuAdminTitle){ajjuAdminTitle.addEventListener('click',ajjuAdminTitleTap);ajjuAdminTitle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ajjuAdminTitleTap();}});}
+// === SECURE ADMIN CONTROL (Supabase Auth + app_admins allow-list) ===
+let adminAccessToken = null;
+function adminMsg(message, ok=false){const el=document.getElementById('adminMessage');if(el){el.textContent=message;el.style.color=ok?'#80efad':'#ffb1a8';}}
+function openAdminPanel(){document.getElementById('adminPanel').style.display='flex';adminMsg('');}
+function closeAdminPanel(){document.getElementById('adminPanel').style.display='none';}
+async function adminRequest(path, options={}){
+  const headers={apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+(adminAccessToken||SUPABASE_PUBLISHABLE_KEY),'Content-Type':'application/json',...(options.headers||{})};
+  const response=await fetch(SUPABASE_URL+path,{...options,headers});
+  const body=await response.text();
+  if(!response.ok)throw new Error(body||('HTTP '+response.status));
+  return body?JSON.parse(body):null;
+}
+async function adminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  if(!email||!password){adminMsg('Email aur password bharo.');return;}
+  adminMsg('Admin login check ho raha hai...');
+  try{
+    const response=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({email,password})});
+    const data=await response.json();
+    if(!response.ok||!data.access_token)throw new Error(data.msg||data.message||'Login failed');
+    adminAccessToken=data.access_token;
+    const rows=await adminRequest('/rest/v1/app_admins?select=user_id&user_id=eq.'+encodeURIComponent(data.user.id));
+    if(!Array.isArray(rows)||!rows.length){adminAccessToken=null;throw new Error('Is account ko Admin permission nahi hai.');}
+    document.getElementById('adminLoginBox').style.display='none';
+    document.getElementById('adminManageBox').style.display='block';
+    document.getElementById('adminWelcome').textContent='ADMIN: '+email;
+    document.getElementById('adminPassword').value='';
+    adminMsg('Admin login successful.',true);
+    await loadVipKeys();
+  }catch(e){adminAccessToken=null;adminMsg('Login error: '+e.message);}
+}
+function adminLogout(){adminAccessToken=null;document.getElementById('adminManageBox').style.display='none';document.getElementById('adminLoginBox').style.display='block';document.getElementById('adminKeyList').innerHTML='';adminMsg('Logged out.',true);}
+async function loadVipKeys(){
+  if(!adminAccessToken){adminMsg('Pehle Admin Login karein.');return;}
+  const list=document.getElementById('adminKeyList');list.textContent='Loading...';
+  try{
+    const rows=await adminRequest('/rest/v1/vip_keys?select=id,key_code,status,expires_at,created_at&order=created_at.desc');
+    if(!rows.length){list.textContent='Abhi koi VIP key nahi hai.';return;}
+    list.innerHTML=rows.map(row=>{
+      const safeId=String(row.id).replace(/[^a-f0-9-]/gi,'');
+      const expiry=row.expires_at?new Date(row.expires_at).toLocaleString():'No expiry';
+      const status=row.status==='active'?'ACTIVE':'BLOCKED';
+      return `<div class="admin-key-row"><div class="admin-key-top"><span class="admin-key-code">${escapeAdminText(row.key_code)}</span><span class="admin-status ${row.status==='active'?'':'blocked'}">${status}</span></div><div class="admin-key-meta">Expiry: ${escapeAdminText(expiry)}</div><div class="admin-key-actions"><button onclick="toggleVipKey('${safeId}','${row.status==='active'?'blocked':'active'}')">${row.status==='active'?'BLOCK':'UNBLOCK'}</button><button onclick="editVipExpiry('${safeId}')">SET EXPIRY</button><button class="danger" onclick="removeVipExpiry('${safeId}')">NO EXPIRY</button></div></div>`;
+    }).join('');
+  }catch(e){list.textContent='Keys load nahi hui: '+e.message;}
+}
+function escapeAdminText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function createVipKey(){
+  const key=document.getElementById('newVipKey').value.trim();
+  const localExpiry=document.getElementById('newVipExpiry').value;
+  if(!key){adminMsg('New VIP key likhein.');return;}
+  try{
+    const expires_at=localExpiry?new Date(localExpiry).toISOString():null;
+    await adminRequest('/rest/v1/vip_keys',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({key_code:key,status:'active',expires_at})});
+    document.getElementById('newVipKey').value='';document.getElementById('newVipExpiry').value='';
+    adminMsg('VIP key create ho gayi.',true);await loadVipKeys();
+  }catch(e){adminMsg('Key create nahi hui: '+e.message);}
+}
+async function toggleVipKey(id,status){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status})});adminMsg('Key status update ho gaya.',true);await loadVipKeys();}catch(e){adminMsg('Status update error: '+e.message);}}
+async function editVipExpiry(id){const value=prompt('Expiry date/time daalein (YYYY-MM-DDTHH:MM). Khali chhodne ke liye Cancel karein; NO EXPIRY button alag hai.');if(!value)return;const date=new Date(value);if(Number.isNaN(date.getTime())){adminMsg('Date format sahi nahi hai.');return;}try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:date.toISOString()})});adminMsg('Expiry update ho gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry update error: '+e.message);}}
+async function removeVipExpiry(id){try{await adminRequest('/rest/v1/vip_keys?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({expires_at:null})});adminMsg('Expiry hata di gayi.',true);await loadVipKeys();}catch(e){adminMsg('Expiry remove error: '+e.message);}}
+
+</script>
+
+</html>

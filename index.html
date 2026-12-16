@@ -873,8 +873,8 @@ async function checkAuth(){
       document.getElementById('login').style.display='none';
       const app=document.getElementById('app');app.style.display='flex';
       document.getElementById('fab').style.display='flex';
-      const keyEl=document.getElementById('activeLicenseKey');if(keyEl)keyEl.textContent=record.key_code;
-      const expiryEl=document.getElementById('activeLicenseExpiry');if(expiryEl)expiryEl.textContent=record.expires_at?new Date(record.expires_at).toLocaleString():'NO EXPIRY';
+      const keyEl=document.getElementById('activeLicenseKey');if(keyEl)keyEl.textContent=activeVipKeyRecord.key_code;
+      const expiryEl=document.getElementById('activeLicenseExpiry');if(expiryEl)expiryEl.textContent=activeVipKeyRecord.expires_at?new Date(activeVipKeyRecord.expires_at).toLocaleString():'NO EXPIRY';
       startEngine();
     },700);
   }catch(e){

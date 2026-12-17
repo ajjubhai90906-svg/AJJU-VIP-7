@@ -489,7 +489,6 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
       </div>
 
       <div class="pred-card">
-        <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#35d98a"><span style="width:8px;height:8px;border-radius:50%;background:#35d98a;box-shadow:0 0 9px #35d98a;display:inline-block"></span> LIVE UPDATE</div>
         <div class="pred-label">PREDICTION ENGINE</div>
         <div id="res" class="pred-result SCAN">SCAN</div>
         <div class="num-row">
@@ -497,7 +496,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
           <div class="num-ball n2" id="n2">?</div>
         </div>
         <div class="pred-confidence">
-          <div class="conf-label">RECORDED HIT RATE</div>
+          <div class="conf-label">PAST WIN RATE</div>
           <div class="conf-bar"><div class="conf-fill" id="confFill" style="width:0%"></div></div>
           <div class="conf-val" id="confVal">0%</div>
         </div>
@@ -505,7 +504,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
 
       <div class="color-trend-card" id="analysisPanel">
         <div class="color-trend-head">
-          <span class="color-trend-title">🧠 1–3 LEVEL WIN ANALYSIS</span>
+          <span class="color-trend-title">🧠 LIVE ANALYSIS HISTORY</span>
           <span class="color-trend-period" id="analysisProgress">0 / 10 RESULTS</span>
         </div>
         <div class="color-streak" id="analysisStatus" style="margin:0 0 10px">Collecting results for analysis...</div>
@@ -584,33 +583,6 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
         <div class="stat-card">
           <div class="stat-num gold" id="totalJackpot">0</div>
           <div class="stat-lbl">JACKPOT</div>
-        </div>
-      </div>
-
-      <div class="color-trend-card" id="accuracyTracker">
-        <div class="color-trend-head">
-          <span class="color-trend-title">📈 ACCURACY TRACKER</span>
-          <span class="color-trend-period">RECORDED RESULTS ONLY</span>
-        </div>
-        <div class="color-counts">
-          <div class="color-count"><b id="sizeAccuracy">BIG/SMALL: --</b></div>
-          <div class="color-count"><b id="numberAccuracy">NUMBER: --</b></div>
-          <div class="color-count"><b id="colorAccuracy">COLOUR: --</b></div>
-        </div>
-        <div class="color-note">Percentages are calculated from recorded outcomes, not guaranteed future chances.</div>
-      </div>
-
-      <div class="color-trend-card" id="liveHistoryChart">
-        <div class="color-trend-head">
-          <span class="color-trend-title">📊 LIVE RESULT CHART</span>
-          <span class="color-trend-period">LATEST 20 RECORDED</span>
-        </div>
-        <div id="historyChartBars" style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;align-items:end;min-height:94px"></div>
-        <div class="color-counts" style="margin-top:10px">
-          <div class="color-count"><b id="chartBig">BIG 0</b></div>
-          <div class="color-count"><b id="chartSmall">SMALL 0</b></div>
-          <div class="color-count"><b id="chartRed">RED 0</b></div>
-          <div class="color-count"><b id="chartGreen">GREEN 0</b></div>
         </div>
       </div>
 
@@ -723,7 +695,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
       <div class="key-status-card">
         <div class="ks-row">
           <div class="ks-label">LICENSE KEY</div>
-          <div class="ks-val gold" id="activeLicenseKey">—</div>
+          <div class="ks-val gold">152008</div>
         </div>
         <div class="ks-row">
           <div class="ks-label">STATUS</div>
@@ -735,7 +707,7 @@ html,body{height:100%;background:var(--bg);font-family:'Rajdhani',sans-serif;col
         </div>
         <div class="ks-row">
           <div class="ks-label">VALID UNTIL</div>
-          <div class="ks-val" id="activeLicenseExpiry">—</div>
+          <div class="ks-val">LIFETIME</div>
         </div>
         <div class="ks-row">
           <div class="ks-label">SERVER</div>
